@@ -1,0 +1,26 @@
+{
+  "name": "Prancheta Civil — Caderno Móvel Offline",
+  "short_name": "Prancheta Móvel",
+  "description": "Caderno móvel 100% offline com IndexedDB, captura de lousas e sincronização assíncrona .prancheta-sync.json v3.1.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0d14'/%3E%3Crect x='28' y='28' width='136' height='136' rx='24' fill='none' stroke='%2350BBFF' stroke-width='8'/%3E%3Cpath d='M56 124 L96 60 L136 124 Z' fill='none' stroke='%2350BBFF' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0d14'/%3E%3Crect x='76' y='76' width='360' height='360' rx='64' fill='none' stroke='%2350BBFF' stroke-width='20'/%3E%3Cpath d='M152 332 L256 164 L360 332 Z' fill='none' stroke='%2350BBFF' stroke-width='20' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

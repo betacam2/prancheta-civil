@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+dados/estudos_civil.db
+dados/estudos_civil.db-*
+dados/lousas/
+dados/.backups/
+rotinas/bin/
+dist/

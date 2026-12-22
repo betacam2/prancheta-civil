@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se você utilizar o Prancheta Civil 3.0 ou a Metodologia PRISMA em ensino, pesquisa acadêmica ou estudo sem fins lucrativos, cite este repositório. Uso estritamente não-comercial (Código: PolyForm-Noncommercial-1.0.0 | Metodologia PRISMA e textos: CC-BY-NC-ND-4.0)."
+title: "Prancheta Civil 3.0 — Metodologia PRISMA (Protocolo de Instrumentação Socrática e Modelagem Autônoma para Engenharia Civil)"
+authors:
+  - family-names: "Leite Junior"
+    given-names: "Guy"
+version: "3.0.0"
+date-released: "2026-12-21"
+license:
+  - "PolyForm-Noncommercial-1.0.0"
+  - "CC-BY-NC-ND-4.0"
+keywords:
+  - "civil-engineering"
+  - "socratic-method"
+  - "offline-first"
+  - "education"
+  - "noncommercial"
+  - "python"
+  - "sqlite"
+  - "agentic-orchestration"

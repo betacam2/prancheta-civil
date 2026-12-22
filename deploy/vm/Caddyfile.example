@@ -1,0 +1,55 @@
+# Template Caddyfile proposto para Proxy HTTPS na VM (P0-1 / P1-5 / P2-2 / P2-6)
+# NAO APLICADO — zero segredos em texto.
+# A variavel PRANCHETA_DOMAIN deve ser definida em /etc/caddy/caddy.env (chmod 600, root:caddy).
+#
+# Decisao P2-6 (evitar dois logins empilhados):
+# A autenticacao primaria e feita pelo proprio app (scrypt + cookie __Host- HttpOnly/Secure/SameSite=Strict).
+# Caso deseje uma segunda tranca externa opcional no proxy, descomente o bloco basic_auth abaixo
+# (que ja isenta /api/health para monitoramento).
+
+{$PRANCHETA_DOMAIN} {
+    encode zstd gzip
+
+    # Teto de corpo menor que os 25 MB do backend (P1-5)
+    request_body {
+        max_size 20MB
+    }
+
+    # HSTS e protecao de transporte (P0-2 / P2)
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        -Server
+    }
+
+    # P2-1 (parecer bdc3808): rate limit na borda para /api/login (complementa o bloqueio do app).
+    # Requer modulo caddy-ratelimit (ou equivalente no Nginx: limit_req_zone ... rate=10r/m).
+    # rate_limit {
+    #     zone login_zone {
+    #         match {
+    #             path /api/login
+    #         }
+    #         key {remote_host}
+    #         events 10
+    #         window 1m
+    #     }
+    # }
+
+    # Opcional (descomentar somente se desejar segunda camada externa alem do login do app):
+    # @protegido not path /api/health
+    # basic_auth @protegido {
+    #     {$PRANCHETA_AUTH_USER} {$PRANCHETA_AUTH_BCRYPT_HASH}
+    # }
+
+    # Proxy exclusivamente para o loopback local 127.0.0.1:8765
+    # Sobrescreve X-Forwarded-For explicitamente com o IP real da conexao (P2-2)
+    reverse_proxy 127.0.0.1:8765 {
+        header_up Host {host}
+        header_up X-Forwarded-For {remote_host}
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 30s
+            read_timeout 30s
+            write_timeout 30s
+        }
+    }
+}

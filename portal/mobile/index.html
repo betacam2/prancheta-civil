@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark-ag">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Prancheta Civil — Caderno Móvel Offline (PRISMA)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="mob-topbar">
+    <div class="mob-brand">
+      <span class="mob-brand-title">Prancheta Civil</span>
+      <span id="mob-storage-badge" class="mob-badge">IndexedDB Offline</span>
+    </div>
+    <button type="button" id="btn-mob-open-theme" class="mob-btn mob-btn-ghost" aria-label="Alternar aparência">
+      Aparência
+    </button>
+  </header>
+
+  <main class="mob-stage">
+    <!-- PAINEL 1: HOJE, SYNC & TIMER -->
+    <section id="mob-view-hoje" class="mob-view is-active" aria-label="Hoje, Sincronização e Timer">
+      <article class="mob-card">
+        <div class="mob-card-eyebrow">Zero Nuvem · Memória Local do Celular</div>
+        <h1 class="mob-card-title">Sincronização Assíncrona PC e Celular</h1>
+        <p class="mob-meta">
+          Importe seu arquivo <code>.prancheta-sync.json</code> exportado do computador, estude ou fotografe lousas sem internet e exporte de volta para atualizar o computador com OCR automático.
+        </p>
+        <div class="mob-sync-actions">
+          <label for="mob-file-sync-import" class="mob-btn mob-btn-primary">
+            Importar .prancheta-sync.json
+          </label>
+          <input type="file" id="mob-file-sync-import" class="mob-sr-only" accept=".json,application/json" />
+          <button type="button" id="btn-mob-sync-export" class="mob-btn mob-btn-subtle">
+            Exportar / Compartilhar Pacote v3.1
+          </button>
+        </div>
+        <div id="mob-sync-status" class="mob-status-line" role="status">
+          Nenhum pacote importado ainda. Seus registros locais já são salvos neste aparelho.
+        </div>
+      </article>
+
+      <div class="mob-kpi-row">
+        <div class="mob-card mob-kpi">
+          <span class="mob-kpi-label">Estudos</span>
+          <strong id="mob-kpi-estudos" class="mob-kpi-val">0</strong>
+        </div>
+        <div class="mob-card mob-kpi">
+          <span class="mob-kpi-label">Tarefas</span>
+          <strong id="mob-kpi-tarefas" class="mob-kpi-val">0</strong>
+        </div>
+        <div class="mob-card mob-kpi">
+          <span class="mob-kpi-label">Fila Lousas</span>
+          <strong id="mob-kpi-lousas" class="mob-kpi-val">0</strong>
+        </div>
+      </div>
+
+      <article class="mob-card">
+        <div class="mob-card-eyebrow">Timer Socrático Offline</div>
+        <div class="mob-timer-head">
+          <strong id="mob-timer-display" class="mob-timer-clock">25:00</strong>
+          <select id="mob-timer-modo" class="mob-input" aria-label="Bloco do timer">
+            <option value="25">Bloco Teoria (25 min)</option>
+            <option value="50">Bloco Cálculo (50 min)</option>
+            <option value="15">Revisão Rápida (15 min)</option>
+          </select>
+        </div>
+        <label class="mob-field">
+          <span>Matéria do foco</span>
+          <select id="mob-timer-disciplina" class="mob-input"></select>
+        </label>
+        <div class="mob-btn-row">
+          <button type="button" id="btn-mob-timer-toggle" class="mob-btn mob-btn-primary">Iniciar</button>
+          <button type="button" id="btn-mob-timer-reset" class="mob-btn mob-btn-subtle">Resetar</button>
+          <button type="button" id="btn-mob-timer-credit" class="mob-btn mob-btn-subtle">+30m na Matéria</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAINEL 2: ESTUDOS OFFLINE -->
+    <section id="mob-view-estudos" class="mob-view" aria-label="Estudos e Resumos Offline" hidden>
+      <article class="mob-card">
+        <h2 class="mob-card-title">Biblioteca Offline PRISMA</h2>
+        <input type="search" id="mob-busca-estudos" class="mob-input" placeholder="Filtrar estudos por tema ou matéria..." />
+      </article>
+      <div id="mob-estudo-detalhe" class="mob-card" hidden></div>
+      <div id="mob-lista-estudos" class="mob-stack"></div>
+    </section>
+
+    <!-- PAINEL 3: CAPTURAR LOUSA (OUTBOX OCR) -->
+    <section id="mob-view-lousa" class="mob-view" aria-label="Capturar Foto de Lousa Offline" hidden>
+      <article class="mob-card">
+        <div class="mob-card-eyebrow">Fila Local · RapidOCR no Computador</div>
+        <h2 class="mob-card-title">Fotografar Lousa da Aula</h2>
+        <p class="mob-meta">
+          A foto é compactada em JPEG neste celular e guardada no <code>IndexedDB</code>. Ao mesclar o pacote no computador, o <strong>RapidOCR</strong> extrai os quadros e monta as estações PRISMA automaticamente.
+        </p>
+        <form id="mob-form-lousa" class="mob-stack">
+          <label for="mob-input-camera" class="mob-btn mob-btn-primary">
+            Abrir Câmera / Escolher Foto da Lousa
+          </label>
+          <input type="file" id="mob-input-camera" class="mob-sr-only" accept="image/*" capture="environment" />
+          <div id="mob-camera-preview-wrap" class="mob-preview-wrap" hidden>
+            <img id="mob-camera-preview-img" alt="Prévia compactada da lousa" />
+            <span id="mob-camera-preview-info" class="mob-meta"></span>
+          </div>
+          <label class="mob-field">
+            <span>Matéria da aula</span>
+            <select id="mob-lousa-disciplina" class="mob-input"></select>
+          </label>
+          <label class="mob-field">
+            <span>Título opcional da aula</span>
+            <input type="text" id="mob-lousa-titulo" class="mob-input" maxlength="140" placeholder="Ex.: Cisulhamento em Vigas NBR 6118" />
+          </label>
+          <label class="mob-field">
+            <span>Anotação rápida de sala</span>
+            <textarea id="mob-lousa-notas" class="mob-textarea" rows="3" maxlength="2000" placeholder="Dica do docente, hipótese física ou aviso de prova..."></textarea>
+          </label>
+          <button type="submit" id="btn-mob-salvar-lousa" class="mob-btn mob-btn-primary">
+            Guardar Lousa na Fila de Sincronização
+          </button>
+        </form>
+      </article>
+      <div id="mob-lista-outbox" class="mob-stack"></div>
+    </section>
+
+    <!-- PAINEL 4: TAREFAS & PROVAS -->
+    <section id="mob-view-tarefas" class="mob-view" aria-label="Tarefas e Prazos Offline" hidden>
+      <article class="mob-card">
+        <h2 class="mob-card-title">Nova Tarefa ou Prova</h2>
+        <form id="mob-form-tarefa" class="mob-stack">
+          <label class="mob-field">
+            <span>Descrição</span>
+            <input type="text" id="mob-tarefa-titulo" class="mob-input" maxlength="160" required placeholder="Ex.: Lista 3 de Mecânica dos Solos" />
+          </label>
+          <div class="mob-two-cols">
+            <label class="mob-field">
+              <span>Matéria</span>
+              <select id="mob-tarefa-disciplina" class="mob-input"></select>
+            </label>
+            <label class="mob-field">
+              <span>Prazo</span>
+              <input type="date" id="mob-tarefa-prazo" class="mob-input" required />
+            </label>
+          </div>
+          <div class="mob-two-cols">
+            <label class="mob-field">
+              <span>Tipo</span>
+              <select id="mob-tarefa-tipo" class="mob-input">
+                <option value="Lista">Lista</option>
+                <option value="Prova">Prova</option>
+                <option value="Projeto">Projeto</option>
+                <option value="Estudo">Estudo</option>
+              </select>
+            </label>
+            <label class="mob-field">
+              <span>Minutos estimados</span>
+              <input type="number" id="mob-tarefa-min" class="mob-input" min="15" max="360" value="60" />
+            </label>
+          </div>
+          <button type="submit" class="mob-btn mob-btn-primary">Adicionar Tarefa Offline</button>
+        </form>
+      </article>
+      <div id="mob-lista-tarefas" class="mob-stack"></div>
+    </section>
+
+    <!-- PAINEL 5: GLOSSÁRIO & FÉRIAS -->
+    <section id="mob-view-glossario" class="mob-view" aria-label="Glossário Técnico e Aparência" hidden>
+      <article class="mob-card">
+        <h2 class="mob-card-title">Aparência Visual (6 Temas)</h2>
+        <div id="mob-theme-grid" class="mob-theme-grid">
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="dark-ag">Midnight</button>
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="dark-graphite">Graphite</button>
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="dark-oled">OLED</button>
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="light-blueprint">Blueprint</button>
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="light-cupertino">Claro Clássico</button>
+          <button type="button" class="mob-btn mob-btn-subtle" data-mob-theme="light-ivory">Papel</button>
+        </div>
+      </article>
+
+      <article class="mob-card">
+        <h2 class="mob-card-title">Glossário de Engenharia Civil</h2>
+        <input type="search" id="mob-busca-glossario" class="mob-input" placeholder="Buscar verbete, unidade SI ou norma NBR..." />
+      </article>
+      <div id="mob-lista-glossario" class="mob-stack"></div>
+    </section>
+
+    <footer id="mob-legal-footer" class="mob-legal-footer" aria-label="Avisos legais, responsabilidade técnica e marcas">
+      <p class="mob-legal-notice">
+        Required Notice: Copyright (c) 2026 Guy Leite Junior — Prancheta Civil 3.0 (Metodologia PRISMA). Uso estritamente não-comercial (PolyForm-Noncommercial-1.0.0 / CC-BY-NC-ND-4.0).
+      </p>
+      <p class="mob-legal-text">
+        <strong>Aviso CONFEA/CREA (Lei nº 5.194/1966; Lei nº 6.496/1977) &amp; ABNT NBR:</strong> instrumento estritamente educacional e offline (<code>IndexedDB</code> Zero-Cloud, LGPD Lei nº 13.709/2018). Não substitui normas vigentes da ABNT nem cálculo, verificação ou emissão de ART por profissional legalmente habilitado no Sistema CONFEA/CREA.
+      </p>
+      <p class="mob-legal-text">
+        <strong>Modelo B Anti-EdTech &amp; Marcas (LPI, art. 132, I e II):</strong> gratuito para estudantes, professores e pesquisa sem fins lucrativos; vedado uso comercial, SaaS ou por EdTechs sem licença escrita do titular. Nomes de sistemas, navegadores e órgãos citados apenas para compatibilidade nominativa.
+      </p>
+    </footer>
+  </main>
+
+  <div id="mob-toast" class="mob-toast" role="status" aria-live="polite" hidden></div>
+
+  <nav class="mob-tabbar" aria-label="Navegação principal do Caderno Móvel">
+    <button type="button" class="mob-tab is-active" data-mob-nav="hoje">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>
+      <span>Hoje</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob-nav="estudos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Estudos</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob-nav="lousa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <span>Lousa</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob-nav="tarefas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Tarefas</span>
+    </button>
+    <button type="button" class="mob-tab" data-mob-nav="glossario">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Glossário</span>
+    </button>
+  </nav>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

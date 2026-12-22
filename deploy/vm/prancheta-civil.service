@@ -1,0 +1,48 @@
+# Unidade systemd proposta para isolamento na VM Linux (P0-4 / P0-3)
+# NAO APLICADA AUTOMATICAMENTE — revisar variaveis e aplicar manualmente pelo administrador da instancia.
+
+[Unit]
+Description=Prancheta Civil (Estudo Engenharia Civil - Instancia Isolada)
+After=network.target
+
+[Service]
+Type=simple
+User=prancheta
+Group=prancheta
+WorkingDirectory=/opt/prancheta-civil
+ExecStart=/opt/prancheta-civil/.venv/bin/python -u /opt/prancheta-civil/app.py
+Restart=on-failure
+RestartSec=3
+
+# Variaveis operacionais (ZERO segredos aqui; credenciais ficam no SQLite com scrypt e/ou no proxy)
+Environment="PORTA_APP=8765"
+Environment="PRANCHETA_OCR_ENGINE=rapidocr"
+Environment="PRANCHETA_DADOS_DIR=/var/lib/prancheta-civil/dados"
+Environment="PRANCHETA_DENY_IFRAME=1"
+Environment="PRANCHETA_REQUIRE_LOGIN=1"
+Environment="PRANCHETA_MAX_IMAGE_PIXELS=25000000"
+Environment="PRANCHETA_MAX_LOUSAS_MB=50"
+Environment="PRANCHETA_MAX_FOTOS_BUFFER=25"
+Environment="PRANCHETA_OCR_CONCURRENCY=1"
+# Obrigatorio (sem '-'): garante diagnostico imediato se PRANCHETA_ALLOWED_HOSTS/ORIGINS faltar (P1-D)
+EnvironmentFile=/etc/prancheta-civil/allowed_origins.env
+
+# Limites de recursos contra exaustao da VM (P0-3 / P1-A: ajustar apos medicao real na VM com OCR)
+MemoryMax=1536M
+CPUQuota=80%
+TasksMax=64
+
+# Hardening e confinamento de filesystem (P0-4)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/prancheta-civil/dados
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

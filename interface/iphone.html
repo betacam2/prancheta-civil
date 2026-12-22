@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador iPhone 14 Pro Max (430×932) — Prancheta Civil</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #2c2c2e 0%, #111113 100%);
+      color: #f5f5f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+      gap: 14px;
+    }
+    .sim-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .sim-title {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sim-spec {
+      color: #98989d;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .sim-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .sim-btn:hover, .sim-btn.active {
+      background: #0a84ff;
+      border-color: #0a84ff;
+    }
+
+    /* Moldura física proporcional do iPhone 14 Pro Max (430 × 932 pt) */
+    .iphone-chassis {
+      position: relative;
+      width: 458px;
+      height: 960px;
+      padding: 14px;
+      border-radius: 62px;
+      background: linear-gradient(145deg, #48484a, #1c1c1e 45%, #3a3a3c);
+      box-shadow:
+        0 0 0 2px #636366,
+        0 28px 70px rgba(0, 0, 0, 0.65);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    .iphone-chassis.landscape {
+      width: 960px;
+      height: 458px;
+    }
+    .iphone-screen {
+      position: relative;
+      width: 430px;
+      height: 932px;
+      border-radius: 49px;
+      overflow: hidden;
+      background: #f5f5f7;
+      display: flex;
+      flex-direction: column;
+    }
+    .iphone-chassis.landscape .iphone-screen {
+      width: 932px;
+      height: 430px;
+    }
+
+    /* Barra de Status iOS + Dynamic Island */
+    .ios-statusbar {
+      height: 44px;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+      font-size: 13px;
+      font-weight: 600;
+      position: relative;
+      flex-shrink: 0;
+      z-index: 5;
+    }
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 9px;
+      transform: translateX(-50%);
+      width: 122px;
+      height: 31px;
+      background: #000000;
+      border-radius: 999px;
+    }
+    .ios-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #f5f5f7;
+    }
+
+    .ios-homebar-wrap {
+      height: 20px;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ios-homebar {
+      width: 138px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(29, 29, 31, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="sim-bar">
+    <div class="sim-title">
+      <span>iPhone 14 Pro Max</span>
+      <span class="sim-spec" id="spec-label">430 × 932 pt · 127.0.0.1:8765</span>
+    </div>
+    <div class="sim-actions">
+      <button type="button" id="btn-portrait" class="sim-btn active">Retrato</button>
+      <button type="button" id="btn-landscape" class="sim-btn">Paisagem</button>
+      <button type="button" id="btn-reload" class="sim-btn">Recarregar</button>
+    </div>
+  </div>
+
+  <div id="chassis" class="iphone-chassis">
+    <div class="iphone-screen">
+      <div class="ios-statusbar" id="ios-status">
+        <span>14:57</span>
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="ios-icons">
+          <span>5G</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <iframe id="app-frame" src="/" title="Prancheta Civil no iPhone 14 Pro Max"></iframe>
+
+      <div class="ios-homebar-wrap" id="ios-home">
+        <div class="ios-homebar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/iphone.js"></script>
+</body>
+</html>

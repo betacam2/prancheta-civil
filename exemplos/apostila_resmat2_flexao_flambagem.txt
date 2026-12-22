@@ -1,0 +1,23 @@
+NOTAS DE AULA — RESISTÊNCIA DOS MATERIAIS II (5º SEMESTRE - ENGENHARIA CIVIL)
+Tema: Flexão Normal em Vigas, Esforço Cortante e Flambagem de Pilares Esbeltos
+
+1. INTRODUÇÃO À FLEXÃO NORMAL E MOMENTO DE INÉRCIA
+Quando uma viga prismática está submetida a cargas transversais ao seu eixo longitudinal, surgem esforços solicitantes internos de momento fletor (M) e esforço cortante (V). Na flexão pura, as fibras situadas de um lado da linha neutra sofrem alongamento (tração), enquanto as fibras do lado oposto sofrem encurtamento (compressão). Na linha neutra, que passa pelo centroide da seção transversal em regime elástico linear, a deformação longitudinal e a tensão normal são nulas.
+
+A distribuição de tensão normal ao longo da altura da seção é governada pela Fórmula da Flexão:
+σ = (M * y) / I
+Onde M é o momento fletor atuante na seção, y é a distância da linha neutra até a fibra analisada e I é o momento de inércia da seção transversal em relação ao eixo neutro. Para uma seção retangular de base b e altura h, calcula-se o momento de inércia por:
+I = (b * h^3) / 12
+
+Portanto, a geometria da seção transversal é determinante para a rigidez estrutural e para o controle de flechas segundo a NBR 6118. Como a altura h aparece elevada ao cubo, posicionar uma viga com a maior dimensão na vertical multiplica drasticamente sua resistência à flexão e reduz deslocamentos verticais excessivos que provocam fissuras em paredes de alvenaria no canteiro de obras.
+
+2. CISALHAMENTO TRANSVERSAL EM VIGAS (FÓRMULA DE ZHURAVSKII)
+Além das tensões normais devidas ao momento fletor, a variação do momento ao longo do comprimento da viga gera tensões de cisalhamento horizontais e verticais. Define-se a tensão de cisalhamento transversal pela expressão:
+τ = (V * Q) / (I * b)
+Em uma seção retangular maciça, a tensão cisalhante máxima ocorre exatamente na linha neutra (onde a tensão normal de flexão é zero) e vale 1,5 vezes a tensão média (V / A). Próximo aos apoios (pilares), o esforço cortante V atinge seus valores máximos, gerando tensões principais de tração inclinadas a aproximadamente 45 graus. No concreto armado, essas tensões diagonais são combatidas pelos estribos verticais.
+
+3. ESTABILIDADE ELÁSTICA E FLAMBAGEM DE PILARES (EULER)
+Em elementos comprimidos axialmente, como pilares esbeltos, escoras metálicas de lajes e barras comprimidas de treliças de cobertura, a ruína pode ocorrer por perda de estabilidade lateral (flambagem) muito antes de o material atingir sua tensão de escoamento ou ruptura por esmagamento. A carga crítica de Euler para uma coluna ideal é dada por:
+P_cr = (pi^2 * E * I_min) / L_e^2
+
+Define-se o índice de esbeltez λ = L_e / r_min, onde L_e é o comprimento efetivo de flambagem (que depende das condições de vínculo de extremidade: birotulado, engastado-livre, biengastado) e r_min é o menor raio de giração da seção. Na prática de obra, escoramentos altos sem contraventamento (travamento horizontal intermediário) aumentam L_e e reduzem quadraticamente a carga crítica, sendo uma das maiores causas de acidentes graves durante a concretagem de estruturas.

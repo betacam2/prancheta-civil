@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2249 >>
+stream
+BT
+/F1 11 Tf
+50 770 Td
+15 TL
+(APOSTILA TECNICA - MECANICA DOS SOLOS I e II \(3o ANO ENGENHARIA CIVIL\)) Tj
+T* (Tema: Tensoes Efetivas de Terzaghi, Poropressao e Cisalhamento \(Mohr-Coulomb\)) Tj
+T* ( ) Tj
+T* (1. O SOLO COMO SISTEMA TRIFASICO E TENSOES TOTAIS) Tj
+T* (Diferente do aco ou do concreto, o solo e um meio particulado composto por graos) Tj
+T* (minerais solidos, agua e ar nos vazios. A tensao vertical total \(sigma\) a uma) Tj
+T* (profundidade z calcula-se pelo peso das camadas sobrejacentes: sigma = gama * z.) Tj
+T* (Contudo, a tensao total isolada nao determina o recalque nem a ruptura do terreno.) Tj
+T* ( ) Tj
+T* (2. PRINCIPIO DAS TENSOES EFETIVAS DE TERZAGHI) Tj
+T* (Karl Terzaghi demonstrou o principio mais importante da Geotecnia: a deformacao) Tj
+T* (e a resistencia dos solos dependem exclusivamente da tensao efetiva transmitida) Tj
+T* (no contato grao a grao, definida pela equacao fundamental:) Tj
+T* (sigma' = sigma - u) Tj
+T* (Onde u = gama_w * h_w representa a poropressao \(pressao neutra da agua nos poros\).) Tj
+T* (Como a agua nao resiste a esforcos cisalhantes, qualquer elevacao do lencol) Tj
+T* (freatico ou infiltracao intensa de chuva aumenta a poropressao u e reduz a tensao) Tj
+T* (efetiva sigma', provocando perda de resistencia e deslizamentos de taludes na obra.) Tj
+T* ( ) Tj
+T* (3. RESISTENCIA AO CISALHAMENTO E CRITERIO DE MOHR-COULOMB) Tj
+T* (No dimensionamento de fundacoes \(NBR 6122\), muros de arrimo e estabilidade de) Tj
+T* (encostas \(NBR 11682\), a tensao cisalhante maxima suportada pelo solo e dada por:) Tj
+T* (tau_r = c' + sigma' * tan\(phi'\)) Tj
+T* (Onde c' e a coesao efetiva entre particulas finas \(tipica de argilas\) e phi' e o) Tj
+T* (angulo de atrito interno \(predominante em areias e pedregulhos\).) Tj
+T* ( ) Tj
+T* (4. APLICACAO DIRETA EM CANTEIRO DE OBRAS) Tj
+T* (Na pratica de obra, escavacoes de valas e subsolos abaixo do nivel d'agua exigem) Tj
+T* (rebaixamento temporario do lencol freatico \(ponteiras filtrantes\) e drenagem) Tj
+T* (eficiente atras de muros de arrimo \(barbacas e manta geotextil\). Sem drenagem,) Tj
+T* (o empuxo hidrostatico soma-se ao empuxo de terra e reduz a tensao efetiva,) Tj
+T* (levando muros de contencao e taludes ao colapso subito.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2612
+%%EOF

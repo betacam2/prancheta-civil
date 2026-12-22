@@ -1,0 +1,13 @@
+# Timer systemd semestral (15 de janeiro e 15 de julho as 03:30) para sincronizar IES MEC/INEP
+
+[Unit]
+Description=Prancheta Civil — Timer Semestral de Atualizacao do Catalogo IES (15/jan e 15/jul)
+
+[Timer]
+OnCalendar=*-01,07-15 03:30:00
+Persistent=true
+RandomizedDelaySec=1800
+Unit=prancheta-sync-ies.service
+
+[Install]
+WantedBy=timers.target

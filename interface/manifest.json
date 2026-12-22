@@ -1,0 +1,22 @@
+{
+  "name": "Prancheta Civil — Jornada Engenharia Civil",
+  "short_name": "Prancheta Civil",
+  "description": "Estudo estruturado de Engenharia Civil com Anti-PDF, RapidOCR e cronograma.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b3b8c",
+  "theme_color": "#0071e3",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

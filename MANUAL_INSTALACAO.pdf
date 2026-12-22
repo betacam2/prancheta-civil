@@ -1,0 +1,126 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3447 >>
+stream
+BT /F2 10 Tf 48 779 Td (PRANCHETA CIVIL 3.0  |  METODOLOGIA PRISMA  |  GUIA RAPIDO MULTIPLATAFORMA) Tj ET
+BT /F2 16 Tf 48 754 Td (Manual de Instalacao Local, Celular PWA e Autonomia Zero-Cloud) Tj ET
+BT /F3 8 Tf 48 739 Td (Required Notice: Copyright \(c\) 2026 Guy Leite Junior - Prancheta Civil 3.0 \(Metodologia) Tj ET
+BT /F3 8 Tf 48 727 Td (PRISMA\). Uso estritamente nao-comercial \(PolyForm-Noncommercial-1.0.0 / CC-BY-NC-ND-4.0\).) Tj ET
+BT /F1 9 Tf 48 712 Td (________________________________________________________________________________________) Tj ET
+BT /F2 12 Tf 48 687 Td (1. WINDOWS 10 / 11 \(ESTACAO COMPLETA COM RAPIDOCR OFFLINE\)) Tj ET
+BT /F1 10 Tf 48 671 Td (- Passo 1 \(Python 3.10 a 3.12\): instale Python 3.12 em python.org e marque a opcao) Tj ET
+BT /F1 10 Tf 48 657 Td ('Add Python to PATH' \(Python 3.13+ ainda nao e suportado pelo motor offline rapidocr-) Tj ET
+BT /F1 10 Tf 48 643 Td (onnxruntime==1.4.4\).) Tj ET
+BT /F1 10 Tf 48 627 Td (- Passo 2 \(Extrair pacote\): extraia o arquivo .zip em uma pasta local do seu) Tj ET
+BT /F1 10 Tf 48 613 Td (computador \(ex.: Documentos\\prancheta-civil\). Evite executar de dentro do .zip sem) Tj ET
+BT /F1 10 Tf 48 599 Td (descompactar.) Tj ET
+BT /F1 10 Tf 48 583 Td (- Passo 3 \(Iniciar em 1 clique\): de duplo clique em iniciar_windows.bat \(ou execute) Tj ET
+BT /F1 10 Tf 48 569 Td (iniciar_windows.ps1\). Na primeira abertura, o script cria .venv, instala os pacotes) Tj ET
+BT /F1 10 Tf 48 555 Td (verificados, grava .venv\\.instalado_ok e abre http://127.0.0.1:8765 no navegador) Tj ET
+BT /F1 10 Tf 48 541 Td (padrao.) Tj ET
+BT /F1 10 Tf 48 525 Td (- Aviso Windows Defender SmartScreen: como o projeto e Codigo Publico Gratuito sob) Tj ET
+BT /F1 10 Tf 48 511 Td (Licenca Educacional Nao-Comercial \(sem certificado corporativo pago\), o Windows pode) Tj ET
+BT /F1 10 Tf 48 497 Td (exibir alerta de editor desconhecido. Clique em 'Mais informacoes' -> 'Executar assim) Tj ET
+BT /F1 10 Tf 48 483 Td (mesmo'.) Tj ET
+BT /F2 12 Tf 48 458 Td (2. MACOS \(APPLE SILICON M1-M4 E INTEL\)) Tj ET
+BT /F1 10 Tf 48 442 Td (- Passo 1: tenha Python 3.10, 3.11 ou 3.12 instalado \(python.org ou 'brew install) Tj ET
+BT /F1 10 Tf 48 428 Td (python@3.12'\).) Tj ET
+BT /F1 10 Tf 48 412 Td (- Passo 2 \(Aviso Apple Gatekeeper\): na primeira execucao, clique com o botao direito) Tj ET
+BT /F1 10 Tf 48 398 Td (\(Control + Clique\) sobre iniciar_mac.command e escolha 'Abrir' -> 'Abrir'. Pelo) Tj ET
+BT /F1 10 Tf 48 384 Td (Terminal: chmod +x iniciar_mac.command && ./iniciar_mac.command.) Tj ET
+BT /F1 10 Tf 48 368 Td (- Passo 3: aguarde a preparacao automatica da .venv local; o navegador abrira em) Tj ET
+BT /F1 10 Tf 48 354 Td (http://127.0.0.1:8765.) Tj ET
+BT /F2 12 Tf 48 329 Td (3. LINUX \(UBUNTU, DEBIAN, FEDORA E DERIVADOS\)) Tj ET
+BT /F1 10 Tf 48 313 Td (- Passo 1: instale Python 3.10-3.12 com suporte a venv \(ex.: sudo apt install) Tj ET
+BT /F1 10 Tf 48 299 Td (python3.12 python3.12-venv\).) Tj ET
+BT /F1 10 Tf 48 283 Td (- Passo 2: no terminal da pasta extraida, rode: chmod +x iniciar_linux.sh &&) Tj ET
+BT /F1 10 Tf 48 269 Td (./iniciar_linux.sh.) Tj ET
+BT /F1 10 Tf 48 253 Td (- Passo 3: o servidor sobe estritamente em loopback local \(http://127.0.0.1:8765\), sem) Tj ET
+BT /F1 10 Tf 48 239 Td (expor portas na rede Wi-Fi.) Tj ET
+BT /F1 7.5 Tf 48 32 Td (Prancheta Civil 3.0 - Manual Oficial | Uso Educacional \(Nao substitui ART/CREA Lei 5.194/66 nem ABNT\) - Pagina 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4115 >>
+stream
+BT /F2 10 Tf 48 779 Td (PRANCHETA CIVIL 3.0  |  CADERNO MOVEL PWA, SYNC ZERO-CLOUD & TERMOS LEGAIS) Tj ET
+BT /F1 9 Tf 48 764 Td (________________________________________________________________________________________) Tj ET
+BT /F2 12 Tf 48 739 Td (4. ANDROID E IPHONE \(CADERNO MOVEL OFFLINE PWA - SEM SERVIDOR NA REDE\)) Tj ET
+BT /F1 10 Tf 48 723 Td (- Acesse a pagina estatica portal/mobile/ pelo Chrome \(Android\) ou Safari \(iPhone\) e) Tj ET
+BT /F1 10 Tf 48 709 Td (toque em 'Adicionar a Tela de Inicio' para instalar o aplicativo offline no celular.) Tj ET
+BT /F1 10 Tf 48 693 Td (- Todo o caderno movel roda com Service Worker e banco local IndexedDB) Tj ET
+BT /F1 10 Tf 48 679 Td (\(prancheta_local_v31\), funcionando 100% sem sinal de internet na sala de aula, no) Tj ET
+BT /F1 10 Tf 48 665 Td (onibus ou no canteiro de obras.) Tj ET
+BT /F1 10 Tf 48 649 Td (- Fotografe quadros de aula com o botao de camera: as imagens ficam na fila local) Tj ET
+BT /F1 10 Tf 48 635 Td (outbox_lousas ate a sincronizacao.) Tj ET
+BT /F2 12 Tf 48 610 Td (5. SINCRONIZACAO DELTA-MERGE ZERO-CLOUD \(.prancheta-sync.json v3.1\)) Tj ET
+BT /F1 10 Tf 48 594 Td (- Para levar dados entre Computador e Celular \(ou entre dois PCs\) sem nuvem de) Tj ET
+BT /F1 10 Tf 48 580 Td (terceiros e sem abrir porta 0.0.0.0:) Tj ET
+BT /F1 10 Tf 48 564 Td (  1\) No PC \(http://127.0.0.1:8765\), abra 'Sistema -> Backup & Conta -> Sync Celular /) Tj ET
+BT /F1 10 Tf 48 550 Td (Outro PC' e exporte o arquivo .prancheta-sync.json.) Tj ET
+BT /F1 10 Tf 48 534 Td (  2\) Envie o arquivo para voce mesmo \(cabo USB, AirDrop, pasta local ou mensagem) Tj ET
+BT /F1 10 Tf 48 520 Td (pessoal\) e importe no Caderno Movel.) Tj ET
+BT /F1 10 Tf 48 504 Td (  3\) Na volta ao PC, exporte o pacote do celular e clique em 'Mesclar no SQLite +) Tj ET
+BT /F1 10 Tf 48 490 Td (Processar Fotos \(RapidOCR\)': o Delta-Merge preserva seu maior dominio cognitivo,) Tj ET
+BT /F1 10 Tf 48 476 Td (respeita exclusoes \(tombstones\) e transcreve as lousas.) Tj ET
+BT /F2 12 Tf 48 451 Td (6. TERMO DE AUTONOMIA LOCAL, PERMISSOES DO DISPOSITIVO E LGPD) Tj ET
+BT /F1 10 Tf 48 435 Td (- Zero-Cloud & LGPD \(Lei n. 13.709/2018\): banco SQLite \(dados/estudos_civil.db\), fotos) Tj ET
+BT /F1 10 Tf 48 421 Td (de lousa e IndexedDB permanecem exclusivamente nos seus aparelhos. Nao ha coleta) Tj ET
+BT /F1 10 Tf 48 407 Td (oculta, cookies de rastreio nem telemetria.) Tj ET
+BT /F1 10 Tf 48 391 Td (- Permissoes sob comando humano: Camera e Seletor de Arquivos \(.pdf, .png, .jpg,) Tj ET
+BT /F1 10 Tf 48 377 Td (.prancheta-sync.json\) so sao acionados quando voce clica nos botoes correspondentes. A) Tj ET
+BT /F1 10 Tf 48 363 Td (verificacao de nova versao HTTPS e 100% opt-in.) Tj ET
+BT /F2 12 Tf 48 338 Td (7. DISCLAIMER CONFEA/CREA \(LEI N. 5.194/1966\), NORMAS ABNT E MODELO B) Tj ET
+BT /F1 10 Tf 48 322 Td (- Finalidade Estritamente Educacional: o Prancheta Civil apoia o estudo universitario) Tj ET
+BT /F1 10 Tf 48 308 Td (da jornada de Engenharia Civil \(Vestibular P0 ao 10o Semestre\). NAO constitui software) Tj ET
+BT /F1 10 Tf 48 294 Td (comercial de dimensionamento estrutural, geotecnico ou hidraulico certificado para) Tj ET
+BT /F1 10 Tf 48 280 Td (projetos executivos.) Tj ET
+BT /F1 10 Tf 48 264 Td (- Responsabilidade Tecnica e ABNT: exemplos e expressoes sao didaticos e NAO) Tj ET
+BT /F1 10 Tf 48 250 Td (substituem a leitura integral das normas vigentes da ABNT \(NBR 6118, NBR 6122, NBR) Tj ET
+BT /F1 10 Tf 48 236 Td (8800, NBR 6123 e demais\) nem calculo, conferencia e emissao de ART por profissional) Tj ET
+BT /F1 10 Tf 48 222 Td (legalmente habilitado no Sistema CONFEA/CREA \(Lei Federal n. 5.194/1966\).) Tj ET
+BT /F1 10 Tf 48 206 Td (- Licenca Modelo B Anti-EdTech: gratuito para estudantes, docentes e pesquisa sem fins) Tj ET
+BT /F1 10 Tf 48 192 Td (lucrativos; vedado uso comercial, SaaS ou exploracao corporativa por EdTechs sem) Tj ET
+BT /F1 10 Tf 48 178 Td (licenca comercial escrita do autor.) Tj ET
+BT /F1 7.5 Tf 48 32 Td (Prancheta Civil 3.0 - Manual Oficial | Uso Educacional \(Nao substitui ART/CREA Lei 5.194/66 nem ABNT\) - Pagina 2) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000421 00000 n 
+0000000567 00000 n 
+0000004066 00000 n 
+0000004212 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8379
+%%EOF

@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark-ag" data-color-scheme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Prancheta Civil" />
+  <meta name="theme-color" content="#03031d" id="meta-theme-color" />
+  <title>Prancheta Civil — Jornada Engenharia Civil</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- TELA DE LOGIN ESTILO APPLE + PRANCHETA ARQUITETÔNICA (EXIBIDA QUANDO LOGIN ATIVO) -->
+  <section id="auth-gate" class="auth-gate hidden" aria-label="Acesso ao Prancheta Civil">
+    <!-- Desenhos técnicos translúcidos no fundo (ponte treliçada + consola estrutural) -->
+    <svg class="auth-blueprint auth-blueprint-tr" viewBox="0 0 360 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <line x1="20" y1="150" x2="340" y2="150" />
+      <line x1="20" y1="160" x2="340" y2="160" />
+      <polyline points="40,150 95,70 265,70 320,150" />
+      <line x1="95" y1="70" x2="95" y2="150" />
+      <line x1="150" y1="70" x2="150" y2="150" />
+      <line x1="210" y1="70" x2="210" y2="150" />
+      <line x1="265" y1="70" x2="265" y2="150" />
+      <line x1="95" y1="150" x2="150" y2="70" />
+      <line x1="150" y1="150" x2="210" y2="70" />
+      <line x1="210" y1="150" x2="265" y2="70" />
+      <rect x="236" y="160" width="26" height="44" />
+      <rect x="228" y="204" width="42" height="10" />
+    </svg>
+    <svg class="auth-blueprint auth-blueprint-bl" viewBox="0 0 260 220" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M40 20 V190 H230" />
+      <path d="M56 36 V174 H214" />
+      <path d="M56 36 L214 174" />
+      <path d="M56 105 Q125 105 150 174" stroke-dasharray="4 4" />
+      <line x1="24" y1="20" x2="24" y2="190" />
+      <line x1="18" y1="20" x2="30" y2="20" />
+      <line x1="18" y1="190" x2="30" y2="190" />
+      <line x1="40" y1="206" x2="230" y2="206" />
+    </svg>
+
+    <div class="auth-card">
+      <div class="auth-header">
+        <!-- Ícone técnico: Compasso de Engenharia + Ponte Estaiada -->
+        <div class="auth-emblem" aria-hidden="true">
+          <svg width="64" height="48" viewBox="0 0 72 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Compasso à esquerda -->
+            <circle cx="20" cy="11" r="3.5" />
+            <line x1="20" y1="4" x2="20" y2="7.5" />
+            <line x1="18" y1="14" x2="9" y2="44" />
+            <line x1="22" y1="14" x2="31" y2="44" />
+            <path d="M12 31 Q20 35 28 31" />
+            <!-- Ponte estaiada à direita -->
+            <line x1="34" y1="36" x2="66" y2="36" />
+            <line x1="49" y1="12" x2="49" y2="44" />
+            <line x1="53" y1="12" x2="53" y2="44" />
+            <path d="M36 24 Q42 33 49 16" />
+            <path d="M53 16 Q59 33 65 24" />
+            <line x1="40" y1="29" x2="40" y2="36" />
+            <line x1="44" y1="26" x2="44" y2="36" />
+            <line x1="58" y1="26" x2="58" y2="36" />
+            <line x1="62" y1="29" x2="62" y2="36" />
+          </svg>
+        </div>
+
+        <h1 class="auth-title">Prancheta Civil</h1>
+        <p class="auth-subtitle">Estudo Estruturado de Engenharia Civil</p>
+        <span class="auth-mode-pill">Jornada P0–P10 · Acesso Protegido</span>
+      </div>
+
+      <div class="auth-divider" aria-hidden="true"></div>
+
+      <form id="form-login" class="auth-form" autocomplete="on">
+        <label class="field">
+          <span class="field-label">Usuário</span>
+          <input
+            type="text"
+            id="login-usuario"
+            name="usuario"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Digite seu usuário"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Senha de Acesso</span>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="login-senha"
+              name="senha"
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+              required
+            />
+            <button
+              type="button"
+              id="btn-toggle-senha"
+              class="password-eye-btn"
+              aria-label="Mostrar ou ocultar senha"
+              title="Mostrar ou ocultar senha"
+            >
+              <svg id="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg id="icon-eye-closed" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94" />
+                <path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a21.8 21.8 0 0 1-3.17 4.49" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <div id="login-erro" class="auth-error hidden" role="alert"></div>
+
+        <button type="submit" id="btn-login-submit" class="btn-primary btn-block auth-submit-btn">
+          <span class="auth-submit-label">Entrar</span>
+          <svg class="auth-submit-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span class="auth-security-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2.5" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span>Sessão protegida · Acesso restrito</span>
+        </span>
+        <button
+          type="button"
+          id="btn-login-theme"
+          class="btn-ghost-sm"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          Aparência: Midnight
+        </button>
+      </div>
+
+      <p id="auth-license-statement" class="license-statement-box">
+        Uso 100% gratuito por estudantes, professores e pesquisa acadêmica sem fins lucrativos. É expressamente proibido qualquer uso comercial, oferta SaaS, adaptação corporativa ou exploração do código e da Metodologia PRISMA por EdTechs, plataformas comerciais de ensino e empresas sem licença comercial prévia e por escrito do titular. Required Notice: Copyright (c) 2026 Guy Leite Junior — Prancheta Civil 3.0 (Metodologia PRISMA). Uso estritamente não-comercial (PolyForm-Noncommercial-1.0.0 / CC-BY-NC-ND-4.0).
+      </p>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell-v3">
+    <!-- SIDEBAR ESQUERDA RETRÁTIL (DESKTOP 228PX / 64PX, 3 GRUPOS + RODAPÉ SISTEMA) -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegação lateral do Prancheta Civil">
+      <div class="sidebar-brand-row">
+        <div class="sidebar-brand-identity">
+          <span class="sidebar-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="2" />
+              <path d="M12 7v2" />
+              <path d="M10.8 8.8 5.5 21" />
+              <path d="M13.2 8.8 18.5 21" />
+              <path d="M7.5 16.5Q12 18.5 16.5 16.5" />
+            </svg>
+          </span>
+          <div class="sidebar-brand-text">
+            <span class="brand-title">Prancheta Civil</span>
+            <span id="sidebar-data-curta" class="sidebar-date-sub">Jornada P0–P10</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-collapse-btn"
+          aria-label="Recolher ou expandir barra lateral"
+          aria-expanded="true"
+          title="Recolher ou expandir barra lateral"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <div class="sidebar-group">
+          <span class="sidebar-group-label">Início</span>
+          <button type="button" class="sidebar-item active" data-nav-view="hoje" data-tab="tab-antipdf" title="Hoje (Dashboard Geral)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span class="sidebar-item-label">Hoje</span>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-group-label">Estudo Ativo</span>
+          <button type="button" class="sidebar-item" data-nav-view="estudio" data-tab="tab-antipdf" title="Estúdio &amp; Lousas">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span class="sidebar-item-label">Estúdio &amp; Lousas</span>
+          </button>
+          <button type="button" class="sidebar-item" data-nav-view="biblioteca" data-tab="tab-antipdf" title="Biblioteca de Estudos">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <span class="sidebar-item-label">Biblioteca</span>
+          </button>
+          <button type="button" class="sidebar-item" data-tab="tab-disciplinas" title="Matérias (Vestibular P0 ao 10º Semestre)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span class="sidebar-item-label">Matérias</span>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-group-label">Apoio &amp; Gestão</span>
+          <button type="button" class="sidebar-item" data-tab="tab-cronograma" title="Cronograma e Prazos">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span class="sidebar-item-label">Cronograma</span>
+            <span id="sidebar-tarefas-badge" class="sidebar-badge hidden">0</span>
+          </button>
+          <button type="button" class="sidebar-item" data-tab="tab-ferias" title="Modo Férias">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span class="sidebar-item-label">Modo Férias</span>
+          </button>
+          <button type="button" class="sidebar-item" data-tab="tab-guia" title="Manual &amp; Glossário">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span class="sidebar-item-label">Manual &amp; Glossário</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer" aria-label="Sistema">
+        <span class="sidebar-group-label">Sistema</span>
+        <button
+          type="button"
+          id="btn-toggle-theme"
+          class="sidebar-item sidebar-sys-btn"
+          aria-label="Escolher aparência e tema do aplicativo"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Escolher aparência (6 temas)"
+        >
+          <svg id="icon-theme-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg id="icon-theme-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+          </svg>
+          <span class="sidebar-item-label">Aparência · <strong id="theme-btn-label">Midnight</strong></span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-sistema-saude"
+          class="sidebar-item sidebar-sys-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Saúde do SQLite, RapidOCR e Buffer de Fotos"
+        >
+          <span id="saude-led" class="health-led ok" aria-hidden="true"></span>
+          <span class="sidebar-item-label">Saúde &amp; Buffer · <span id="saude-status-curto">OK</span></span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-sistema-perfil-sugestoes"
+          class="sidebar-item sidebar-sys-btn"
+          aria-haspopup="dialog"
+          title="Perfil do Estudante e Sugestões de Melhoria"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="sidebar-item-label">Perfil &amp; Sugestões</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-sistema-conta"
+          class="sidebar-item sidebar-sys-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Backup JSON, Restaurar e Sessão"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="sidebar-item-label">Backup &amp; Conta</span>
+        </button>
+
+        <button
+          type="button"
+          id="badge-versao-build"
+          class="sidebar-item sidebar-sys-btn sidebar-version-pill"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          title="Versão, build local e verificação de atualizações"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <path d="M9 9h6v6H9z" />
+          </svg>
+          <span id="badge-versao-build-texto" class="sidebar-item-label">v3.0.0 · local</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- COLUNA CENTRAL + PAINEL DIREITO MEDIADOR PRISMA (LADO A LADO) -->
+    <div class="app-body-col">
+      <!-- BARRA SUPERIOR ULTRA-ENXUTA (5 GRUPOS OPERACIONAIS, 1 LINHA NOWRAP) -->
+      <header class="topbar">
+        <div class="topbar-inner topbar-v3">
+          <!-- Esquerda: (1) Período + (2) Busca Rápida Cmd+K -->
+          <div class="topbar-left-group">
+            <div class="period-pill" aria-label="Período ativo">
+              <button type="button" id="btn-periodo-prev" class="period-nav-btn" aria-label="Mês anterior">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+              </button>
+              <span id="topbar-periodo-label" class="period-label">Dez 2026</span>
+              <button type="button" id="btn-periodo-next" class="period-nav-btn" aria-label="Próximo mês">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="btn-busca-rapida"
+              class="topbar-search-btn"
+              aria-label="Busca rápida em estudos, matérias, tarefas e glossário"
+              title="Busca rápida (⌘K ou Ctrl+K)"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Buscar...</span>
+              <kbd>⌘K</kbd>
+            </button>
+          </div>
+
+          <!-- Direita: (3) Timer + Sino + (4) + Novo Estudo + (5) Tutor -->
+          <div class="topbar-actions">
+            <div class="timer-pill" id="timer-widget" title="Timer Socrático de foco: clique na fase para alternar entre Teoria e Cálculo">
+              <button
+                type="button"
+                id="btn-timer-play"
+                class="timer-icon-btn"
+                aria-label="Iniciar ou pausar timer de foco"
+              >
+                <svg id="icon-timer-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <path d="M2.5 1.8a.7.7 0 0 1 1.05-.6l7.2 4.2a.7.7 0 0 1 0 1.2l-7.2 4.2a.7.7 0 0 1-1.05-.6V1.8z" />
+                </svg>
+                <svg id="icon-timer-pause" class="hidden" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <rect x="2.2" y="1.8" width="2.6" height="8.4" rx="0.8" />
+                  <rect x="7.2" y="1.8" width="2.6" height="8.4" rx="0.8" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="btn-timer-fase"
+                class="timer-phase-btn"
+                aria-label="Alternar fase entre Teoria e Cálculo"
+              >
+                <span class="timer-dot" aria-hidden="true"></span>
+                <span id="timer-fase-nome">Teoria</span>
+                <span class="timer-clock" id="timer-relogio">20:00</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="btn-notificacoes"
+              class="topbar-icon-btn"
+              aria-label="Provas e entregas próximas"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              title="Provas e entregas nos próximos 7 dias"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="notif-badge-dot" class="notif-dot hidden" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-topbar-novo-estudo"
+              class="btn-primary topbar-cta-btn"
+              title="Nova captura de lousa, PDF ou texto"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Novo Estudo</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-toggle-mediador"
+              class="theme-btn mediador-trigger-btn"
+              aria-label="Abrir ou fechar painel lateral Tutor PRISMA"
+              aria-expanded="false"
+              title="Abrir Tutor PRISMA lado a lado"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5Z" />
+              </svg>
+              <span>Tutor</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div id="workspace-stage" class="workspace-stage">
+      <main class="page-container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- AVISO DISCRETO DE 1º ACESSO LOCAL: AUTONOMIA DO DISPOSITIVO, ZERO-CLOUD & CONFEA/CREA/ABNT (IMP-020) -->
+    <aside id="banner-autonomia-local" class="local-autonomy-banner hidden" role="region" aria-label="Termo de autonomia local e aviso acadêmico">
+      <div class="local-autonomy-copy">
+        <strong>Autonomia Local Zero-Cloud &amp; Uso Acadêmico (CONFEA/CREA &amp; ABNT)</strong>
+        <p>
+          Seus estudos, fotos de lousa e banco SQLite/IndexedDB ficam 100% nos seus aparelhos (<code>127.0.0.1</code>); câmera, arquivos e pacotes <code>.prancheta-sync.json</code> só são lidos quando você aciona. Material estritamente educacional — não substitui normas ABNT vigentes nem cálculo/ART de profissional habilitado no Sistema CONFEA/CREA (Lei nº 5.194/1966).
+        </p>
+      </div>
+      <button type="button" id="btn-dispensar-autonomia-local" class="btn-subtle btn-sm local-autonomy-btn">
+        Entendi · Continuar
+      </button>
+    </aside>
+
+    <!-- BANNER ARQUITETÔNICO DE SINALIZAÇÃO DE PROGRESSÃO COGNITIVA (PRISMA · M) -->
+    <div id="prisma-signal-banner" class="prisma-signal-banner hidden" role="status" aria-live="polite">
+      <div class="prisma-signal-icon" aria-hidden="true">◆</div>
+      <div class="prisma-signal-body">
+        <strong id="prisma-signal-title">Progressão Cognitiva PRISMA</strong>
+        <span id="prisma-signal-detail"></span>
+      </div>
+      <button type="button" id="btn-fechar-signal" class="btn-ghost-sm" aria-label="Fechar aviso">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 1: ESTUDAR (SUB-VISÕES: HOJE · ESTÚDIO & LOUSAS · BIBLIOTECA)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-antipdf" class="tab-panel active" data-subview="hoje">
+
+      <!-- ESTADO A: HOJE (DASHBOARD ÚNICO) / CAPTURA / BIBLIOTECA -->
+      <div id="estudar-home" class="study-home">
+        <!-- DASHBOARD ÚNICO: VISÃO HOJE -->
+        <section id="hoje-dashboard" class="hoje-dashboard" aria-label="Resumo do dia">
+          <div class="surface-card hoje-hero-card">
+            <div class="hoje-hero-copy">
+              <div class="prisma-pill-row">
+                <span class="prisma-badge">Hoje · Foco de Engenharia</span>
+                <button
+                  type="button"
+                  id="btn-hoje-trocar-etapa"
+                  class="hoje-stage-pill"
+                  title="Ver ou trocar sua etapa atual da jornada (Vestibular P0 ao 10º Semestre)"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 12 12 17 22 12" />
+                    <polyline points="2 17 12 22 22 17" />
+                  </svg>
+                  <span id="hoje-etapa-ativa-label">Etapa Atual: 5º Semestre (P5) · Trocar Semestre</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-prisma-pill"
+                  class="prisma-topbar-pill"
+                  title="Metodologia PRISMA · Clique para ver seu guia cognitivo"
+                >
+                  <span class="prisma-gem" aria-hidden="true">◆</span>
+                  <span id="topbar-prisma-pct">PRISMA 0%</span>
+                </button>
+              </div>
+              <h1 id="hoje-hero-titulo" class="hoje-hero-title">Pronto para começar o estudo de hoje</h1>
+              <p id="hoje-hero-sub" class="hoje-hero-sub">Capture uma lousa ou retome seu estudo mais recente sem distrações.</p>
+            </div>
+            <div class="hoje-hero-actions">
+              <button type="button" id="btn-hoje-acao-principal" class="btn-primary">Abrir Estúdio &amp; Lousas</button>
+              <button type="button" id="btn-hoje-abrir-mediador" class="btn-subtle">Abrir Tutor PRISMA</button>
+              <button type="button" id="btn-hoje-sync-offline" class="btn-subtle">Sync PC &lt;-&gt; Celular</button>
+              <button type="button" id="btn-hoje-perfil-sugestoes" class="btn-subtle">Perfil &amp; Sugestões</button>
+            </div>
+          </div>
+
+          <div class="hoje-kpi-grid">
+            <button type="button" id="kpi-card-horas" class="surface-card hoje-kpi-card hoje-kpi-clickable" aria-label="Ver Horas Estudadas nas Matérias">
+              <span class="hoje-kpi-label">Horas Estudadas</span>
+              <strong id="kpi-horas-estudadas" class="hoje-kpi-value">0.0h</strong>
+              <span id="kpi-horas-sub" class="hoje-kpi-meta">Acumulado nas matérias</span>
+            </button>
+            <button type="button" id="kpi-card-pendencias" class="surface-card hoje-kpi-card hoje-kpi-clickable" aria-label="Ver Pendências Ativas no Cronograma">
+              <span class="hoje-kpi-label">Pendências Ativas</span>
+              <strong id="kpi-pendencias-ativas" class="hoje-kpi-value">0</strong>
+              <span id="kpi-pendencias-sub" class="hoje-kpi-meta">Provas e listas abertas</span>
+            </button>
+            <button type="button" id="kpi-card-maturidade" class="surface-card hoje-kpi-card hoje-kpi-clickable" aria-label="Ver Maturidade PRISMA e 13 operações cognitivas">
+              <span class="hoje-kpi-label">Maturidade PRISMA</span>
+              <strong id="kpi-maturidade-prisma" class="hoje-kpi-value">0%</strong>
+              <span id="kpi-maturidade-sub" class="hoje-kpi-meta">Leitura · Modelagem · Verificação · A1</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="ingest-card" class="surface-card capture-card">
+          <div class="capture-header">
+            <h1>Novo Estudo</h1>
+            <p>Envie uma foto da lousa ou apostila para gerar síntese, fórmulas aplicadas à obra e exercícios guiados.</p>
+          </div>
+
+          <form id="form-antipdf" class="capture-form">
+            <div class="capture-meta-grid">
+              <label class="field">
+                <span class="field-label">Matéria</span>
+                <select id="antipdf-disciplina"></select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Título <span class="optional-tag">(opcional)</span></span>
+                <input
+                  type="text"
+                  id="antipdf-titulo"
+                  placeholder="Ex.: Tensões Efetivas de Terzaghi"
+                />
+              </label>
+
+              <label class="exam-toggle" for="antipdf-flag-prova">
+                <input type="checkbox" id="antipdf-flag-prova" />
+                <span class="exam-toggle-track" aria-hidden="true"></span>
+                <span class="exam-toggle-label">Marcado para prova</span>
+              </label>
+            </div>
+
+            <!-- Área Única e Inteligente de Captura (Auto-detecta Foto vs PDF/TXT + Cmd+V) -->
+            <div id="dropzone" class="capture-dropzone">
+              <input
+                type="file"
+                id="antipdf-arquivo"
+                accept=".png,.jpg,.jpeg,.heic,.webp,.pdf,.txt"
+                aria-label="Selecionar foto da lousa, PDF ou arquivo de texto"
+              />
+              <div class="dropzone-inner">
+                <div class="dropzone-symbol" id="dropzone-icone" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <path d="M12 17V11" />
+                    <path d="M9.5 13.5 12 11l2.5 2.5" />
+                  </svg>
+                </div>
+                <div class="dropzone-copy">
+                  <strong id="dropzone-titulo">Solte uma foto da lousa ou PDF aqui</strong>
+                  <span id="dropzone-sub">
+                    Toque para escolher (.png, .jpg, .pdf, .txt)<span class="desktop-paste-hint"> ou cole uma captura com <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd></span>
+                  </span>
+                </div>
+                <div class="dropzone-actions-right">
+                  <button
+                    type="button"
+                    id="btn-camera-direta"
+                    class="btn-camera-inline"
+                    title="Abrir câmera para fotografar a lousa ou caderno"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                      <circle cx="12" cy="13" r="3.5" />
+                    </svg>
+                    <span>Câmera</span>
+                  </button>
+                  <button type="button" id="btn-limpar-arquivo" class="btn-ghost-sm hidden">
+                    Remover
+                  </button>
+                </div>
+              </div>
+            </div>
+            <input
+              type="file"
+              id="antipdf-camera"
+              accept="image/*"
+              capture="environment"
+              class="hidden"
+              aria-label="Tirar foto com a câmera"
+            />
+
+            <!-- Aviso discreto do Buffer Rotativo de Fotos na VM (exibido quando PRANCHETA_MAX_FOTOS_BUFFER > 0) -->
+            <div id="buffer-fotos-aviso" class="buffer-notice hidden" role="note"></div>
+
+            <!-- Visor de Câmera ao Vivo (Notebooks / Desktops com Webcam) -->
+            <div id="camera-live-panel" class="camera-live-panel hidden">
+              <video id="camera-live-video" autoplay playsinline muted></video>
+              <canvas id="camera-live-canvas" class="hidden"></canvas>
+              <div class="camera-live-controls">
+                <button type="button" id="btn-capturar-frame" class="btn-primary">Capturar Foto</button>
+                <button type="button" id="btn-fechar-camera" class="btn-subtle">Cancelar</button>
+              </div>
+            </div>
+
+            <!-- Opção Expansível Limpa para Digitar ou Colar Texto -->
+            <details id="details-texto-manual" class="text-disclosure">
+              <summary>Digitar ou colar texto</summary>
+              <div class="text-disclosure-body">
+                <textarea
+                  id="antipdf-texto"
+                  rows="5"
+                  placeholder="Cole aqui anotações da aula, trechos de normas NBR ou parágrafos da apostila..."
+                ></textarea>
+              </div>
+            </details>
+
+            <div class="capture-submit-row">
+              <button type="submit" id="btn-processar-antipdf" class="btn-primary btn-hero">
+                Transformar em Estudo
+              </button>
+            </div>
+          </form>
+
+          <!-- Linha Sutil de Exemplos para 1 Clique -->
+          <div class="examples-strip">
+            <span class="examples-caption">Testar com exemplo:</span>
+            <div class="examples-pills">
+              <button type="button" class="pill-btn" id="btn-exemplo-lousa">Foto da Lousa (OCR)</button>
+              <button type="button" class="pill-btn" id="btn-exemplo-pdf">PDF de Solos</button>
+              <button type="button" class="pill-btn" id="btn-exemplo-txt">Notas de ResMat II</button>
+              <button type="button" class="pill-btn" id="btn-exemplo-p0-vestibular">Questão P0 Vestibular (A–E)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Longitudinal PRISMA (Maturidade Real L-M-V + 12 Habilidades + Radar FET + Marcos) -->
+        <section id="painel-prisma-etapas" class="surface-card prisma-etapas-card" aria-label="Perfil Cognitivo PRISMA">
+          <div class="prisma-etapas-top">
+            <div>
+              <div class="prisma-pill-row">
+                <span class="prisma-badge">PRISMA · Instrumento Socrático</span>
+                <span id="prisma-etapas-total" class="section-meta">Maturidade global 0% · 0 marcos</span>
+              </div>
+              <h2 class="prisma-etapas-title">Mapa de Resolução PRISMA (Leitura · Modelagem · Verificação)</h2>
+            </div>
+            <button type="button" id="btn-abrir-guia-prisma" class="btn-subtle btn-sm">
+              Como funciona o PRISMA
+            </button>
+          </div>
+
+          <div class="prisma-etapas-bars">
+            <div class="ato-fase-box">
+              <div class="ato-fase-head">
+                <span>1. Leitura &amp; Dados <span class="nowrap">(I1–I4)</span></span>
+                <strong id="ato-pct-entrada">0%</strong>
+              </div>
+              <div class="domain-track"><div id="ato-bar-entrada" class="ato-fill ato-fill-entrada" style="width: 0%"></div></div>
+              <span class="ato-fase-sub">Dados, precisão simbólica e unidades SI</span>
+            </div>
+            <div class="ato-fase-box">
+              <div class="ato-fase-head">
+                <span>2. Modelagem Física <span class="nowrap">(E1–E4)</span></span>
+                <strong id="ato-pct-elaboracao">0%</strong>
+              </div>
+              <div class="domain-track"><div id="ato-bar-elaboracao" class="ato-fill ato-fill-elab" style="width: 0%"></div></div>
+              <span class="ato-fase-sub">Fenômeno físico, sensibilidade e conexões</span>
+            </div>
+            <div class="ato-fase-box">
+              <div class="ato-fase-head">
+                <span>3. Verificação &amp; Decisão <span class="nowrap">(O1–O4)</span></span>
+                <strong id="ato-pct-saida">0%</strong>
+              </div>
+              <div class="domain-track"><div id="ato-bar-saida" class="ato-fill ato-fill-saida" style="width: 0%"></div></div>
+              <span class="ato-fase-sub">Trava pré-cálculo, ordem de grandeza e obra</span>
+            </div>
+            <div class="ato-fase-box">
+              <div class="ato-fase-head">
+                <span>4. Regência Agêntica <span class="nowrap">(A1)</span></span>
+                <strong id="ato-pct-agencia">0%</strong>
+              </div>
+              <div class="domain-track"><div id="ato-bar-agencia" class="ato-fill ato-fill-agencia" style="width: 0%"></div></div>
+              <span class="ato-fase-sub">Soberania humana: auditar e comandar IA</span>
+            </div>
+          </div>
+
+          <div class="prisma-fet-strip" id="prisma-fet-strip">
+            <span class="fet-chip" id="fet-chip-f">Foco &amp; Objetivo: 0%</span>
+            <span class="fet-chip" id="fet-chip-e">Engajamento: 0%</span>
+            <span class="fet-chip" id="fet-chip-t">Transferência: 0%</span>
+          </div>
+
+          <p id="prisma-etapas-recomendacao" class="prisma-etapas-rec"></p>
+
+          <div id="prisma-revisao-base-box" class="revisao-base-painel-wrap hidden" aria-live="polite"></div>
+
+          <details class="prisma-details-disclosure">
+            <summary>Ver 13 operações cognitivas (I1–O4 + A1) e marcos conquistados</summary>
+            <div class="prisma-details-body">
+              <div id="prisma-funcoes-grid" class="prisma-funcoes-grid"></div>
+              <div class="prisma-marcos-wrap">
+                <h4>Marcos da Minha Cognição</h4>
+                <ul id="prisma-marcos-lista" class="prisma-marcos-lista"></ul>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Biblioteca de Estudos -->
+        <section class="library-section" aria-labelledby="library-heading">
+          <div class="section-bar">
+            <div>
+              <h2 id="library-heading">Biblioteca de Estudos</h2>
+              <span id="library-count" class="section-meta">0 estudos</span>
+            </div>
+            <div class="library-toolbar">
+              <input
+                type="text"
+                id="input-busca-biblioteca"
+                class="library-search-input"
+                placeholder="Buscar tema ou matéria..."
+                aria-label="Buscar estudos na biblioteca"
+              />
+              <a href="/api/backup-json" class="btn-subtle btn-icon-label" download title="Baixar backup local v3.0 em JSON">
+                <span>Backup</span>
+              </a>
+              <button type="button" id="btn-restaurar-backup" class="btn-subtle btn-icon-label" title="Restaurar backup JSON (v2.2 ou v3.0)">
+                <span>Restaurar</span>
+              </button>
+              <input type="file" id="input-restaurar-backup" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Galeria Carrossel Animado de Lousas (oculta quando 0 fotos) -->
+          <div id="galeria-lousas-carrossel" class="surface-card lousas-carousel-card hidden" role="region" aria-roledescription="carousel" aria-label="Galeria animada de lousas capturadas">
+            <div class="lousas-carousel-header">
+              <div class="lousas-carousel-title-group">
+                <span class="prisma-badge badge-prisma-input">Galeria de Lousas</span>
+                <span id="carrossel-lousas-contador" class="section-meta">0 lousas salvas</span>
+              </div>
+              <div class="lousas-carousel-controls">
+                <button type="button" id="btn-carrossel-prev" class="btn-subtle lousas-carousel-nav-btn" aria-label="Lousa anterior" title="Lousa anterior">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" id="btn-carrossel-autoplay" class="btn-subtle lousas-carousel-play-btn" aria-pressed="false" aria-label="Alternar rotação automática das lousas" title="Rotação automática (4.5s)">
+                  Auto
+                </button>
+                <button type="button" id="btn-carrossel-next" class="btn-subtle lousas-carousel-nav-btn" aria-label="Próxima lousa" title="Próxima lousa">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="lousas-carousel-viewport">
+              <div id="carrossel-lousas-track" class="lousas-carousel-track" aria-live="polite"></div>
+            </div>
+            <div id="carrossel-lousas-dots" class="lousas-carousel-dots" role="tablist" aria-label="Selecionar lousa na galeria"></div>
+          </div>
+
+          <div id="lista-historico-resumos" class="library-grid"></div>
+        </section>
+      </div>
+
+      <!-- ESTADO B: MODO LEITURA & PRÁTICA (FOCO TOTAL) -->
+      <div id="antipdf-resultado-container" class="reader-workspace hidden">
+        <!-- Topo Limpo do Estudo -->
+        <div class="reader-header">
+          <div class="reader-nav-row">
+            <button type="button" id="btn-nova-ingestao" class="btn-back" title="Voltar para a Biblioteca de Estudos">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>Biblioteca</span>
+            </button>
+
+            <div class="reader-actions">
+              <span id="autosave-status" class="autosave-pill hidden">Salvo localmente ✓</span>
+              <button type="button" id="btn-ponte-humana" class="btn-subtle btn-icon-label" title="Gerar pergunta socrática estruturada para levar ao professor, monitor ou colega">
+                <span>Ponte Humana</span>
+              </button>
+              <button type="button" id="btn-exportar-pdf" class="btn-subtle btn-icon-label" title="Baixar resumo completo em PDF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Exportar PDF</span>
+              </button>
+              <button type="button" id="btn-toggle-fonte-split" class="btn-subtle">
+                Ocultar Original
+              </button>
+              <details id="reader-acoes-secundarias" class="reader-secondary-menu">
+                <summary class="btn-subtle reader-secondary-summary">Mais ações</summary>
+                <div class="reader-secondary-items">
+                  <button type="button" id="btn-enviar-email" class="btn-subtle btn-icon-label" title="Enviar estudo por e-mail">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>E-mail</span>
+                  </button>
+                  <button type="button" id="btn-enviar-whatsapp" class="btn-subtle btn-icon-label" title="Compartilhar resumo no WhatsApp">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    <span>WhatsApp</span>
+                  </button>
+                  <button type="button" id="btn-marcar-revisado" class="btn-subtle">
+                    Marcar como revisado
+                  </button>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="reader-title-block">
+            <div class="reader-meta-line">
+              <span id="res-badge-disciplina" class="meta-item meta-subject">Disciplina</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span id="res-meta-origem" class="meta-item">Documento</span>
+              <span id="res-badge-ocr-wrap" class="hidden">
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span id="res-badge-ocr" class="meta-item">OCR</span>
+              </span>
+              <span id="res-badge-prova-wrap" class="hidden">
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span id="res-badge-prova" class="meta-pill-accent">Marcado para prova</span>
+              </span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="meta-item">Domínio <strong id="res-dominio-valor">0%</strong></span>
+            </div>
+            <h1 id="res-titulo" class="reader-title">Título do Estudo</h1>
+          </div>
+
+          <div id="estudio-avisos-hitl-box" class="avisos-hitl-banner hidden" role="region" aria-label="Avisos detectados na lousa com confirmação HITL"></div>
+
+          <button type="button" id="btn-mobile-toggle-fonte" class="mobile-source-toggle-bar" aria-expanded="false" aria-controls="painel-fonte-ancorada">
+            <span id="mobile-fonte-toggle-label">Ver Lousa / Texto OCR</span>
+            <span id="mobile-fonte-toggle-meta" class="section-meta">Expandir original</span>
+          </button>
+        </div>
+
+        <!-- Split-Screen Equilibrado: Original à Esquerda + Estudo em 3 Passos à Direita -->
+        <div id="studio-split-grid" class="reader-split-grid">
+
+          <!-- Coluna Esquerda: Original (Foto da Lousa com Pins OU Parágrafos §1, §2...) -->
+          <aside id="painel-fonte-ancorada" class="surface-card original-pane">
+            <!-- Original: Foto da Lousa com Pins Clicáveis -->
+            <div id="fonte-modo-lousa" class="hidden">
+              <div class="pane-header">
+                <span class="pane-eyebrow">Foto da Lousa</span>
+                <span id="lousa-info-motor" class="pane-meta">OCR</span>
+              </div>
+
+              <div class="board-stage" id="board-photo-box">
+                <img id="res-imagem-lousa" src="" alt="Foto original da lousa" />
+                <div id="lousa-pins-overlay" class="pins-overlay"></div>
+              </div>
+
+              <div id="lousa-pin-legenda" class="pin-caption">
+                Selecione um ponto numerado (① Leitura · ② Modelagem · ③ Verificação) para a pergunta socrática da lousa.
+              </div>
+
+              <div class="ocr-edit-bar">
+                <button type="button" id="btn-editar-ocr" class="btn-subtle btn-sm">
+                  Corrigir Texto OCR (Treino I2)
+                </button>
+              </div>
+
+              <div id="ocr-editor-box" class="ocr-editor-box hidden">
+                <textarea id="input-ocr-corrigido" rows="6" placeholder="Corrija símbolos (σ', τ, MPa, kN) ou números lidos no quadro..."></textarea>
+                <div class="ocr-editor-actions">
+                  <button type="button" id="btn-cancelar-ocr" class="btn-ghost-sm">Cancelar</button>
+                  <button type="button" id="btn-salvar-ocr" class="btn-primary btn-sm">Salvar &amp; Reprocessar</button>
+                </div>
+              </div>
+
+              <details class="raw-ocr-disclosure">
+                <summary>Ver texto bruto do OCR</summary>
+                <pre id="res-ocr-transcricao" class="raw-ocr-pre"></pre>
+              </details>
+            </div>
+
+            <!-- Original: Parágrafos Numerados do PDF/TXT -->
+            <div id="fonte-modo-texto">
+              <div class="pane-header">
+                <span class="pane-eyebrow">Texto Original</span>
+                <span id="fonte-total-paragrafos" class="pane-meta">Trechos numerados</span>
+              </div>
+              <input type="text" id="input-busca-fonte" class="source-search-input" placeholder="Filtrar parágrafo (§)..." aria-label="Filtrar parágrafos da fonte" />
+              <div id="res-chunks-fonte" class="source-chunks"></div>
+            </div>
+          </aside>
+
+          <!-- Coluna Direita: Stepper Socrático PRISMA de 3 Fases -->
+          <div class="surface-card study-pane">
+            <div class="study-stepper-wrap">
+              <nav class="segmented-control segmented-full" aria-label="Fases cognitivas PRISMA">
+                <button type="button" id="step-tab-btn-1" class="seg-btn step-btn active" data-step="1">
+                  1. Leitura &amp; Dados
+                </button>
+                <button type="button" id="step-tab-btn-2" class="seg-btn step-btn" data-step="2">
+                  2. Modelagem Física
+                </button>
+                <button type="button" id="step-tab-btn-3" class="seg-btn step-btn" data-step="3">
+                  3. Verificação &amp; Decisão
+                </button>
+              </nav>
+            </div>
+
+            <!-- ETAPA 1: LEITURA & DADOS, FOCO & OBJETIVO & VÉU SOCRÁTICO -->
+            <div id="estudio-step-1" class="study-step">
+              <div class="reflection-note">
+                <div class="prisma-pill-row">
+                  <span id="badge-etapa-1-label" class="prisma-badge badge-prisma-input">PRISMA · Etapa 1 · Leitura &amp; Dados (I1–I3)</span>
+                  <span id="prisma-input-status" class="section-meta">Aguardando objetivo de estudo</span>
+                </div>
+
+                <div class="prisma-intencao-grid">
+                  <label class="field">
+                    <span class="field-label">Sua finalidade agora (Foco &amp; Objetivo FET)</span>
+                    <select id="prisma-intencao-proposito">
+                      <option value="">Escolha sua finalidade...</option>
+                      <option value="prova">Preparação para Prova</option>
+                      <option value="lista_calculo">Resolução de Lista de Cálculo</option>
+                      <option value="duvida_aula">Compreensão de Aula / Lousa</option>
+                      <option value="canteiro_obra">Aplicação em Canteiro / Estágio</option>
+                      <option value="aquecimento_ferias">Aquecimento de Férias</option>
+                      <option value="simulado_vestibular">Simulado / Questão de Vestibular</option>
+                      <option value="redacao_enem">Redação Dissertativo-Argumentativa ENEM</option>
+                      <option value="revisao_base_p0">Revisão de Base Pré-Engenharia P0</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Foco cognitivo <span class="optional-tag">(opcional)</span></span>
+                    <select id="prisma-intencao-meta">
+                      <option value="">Ciclo integral PRISMA</option>
+                      <option value="dominar_unidades_input">Dominar dados e unidades SI (Leitura)</option>
+                      <option value="entender_fenomeno_elaboracao">Entender fenômeno e equações (Modelagem)</option>
+                      <option value="treinar_execucao_output">Treinar trava pré-cálculo e memorial (Verificação)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <p id="res-ativacao-previa" class="reflection-question"></p>
+                <p id="res-foco-objetivo" class="reflection-sub"></p>
+
+                <div class="prisma-active-input">
+                  <textarea
+                    id="res-hipotese-input"
+                    rows="3"
+                    placeholder="Cite as grandezas principais, unidades no SI (ex.: kN, m, kPa, MPa) e condições de contorno que você enxerga antes de abrir a síntese..."
+                  ></textarea>
+                  <div class="prisma-input-footer">
+                    <button type="button" id="btn-pista-input" class="btn-ghost-sm">Pergunta-pista (0/3)</button>
+                    <button type="button" id="btn-salvar-hipotese" class="btn-primary btn-sm">Validar Leitura &amp; Desvelar Síntese</button>
+                  </div>
+                  <div id="prisma-pista-input-box" class="hint-panel hidden"></div>
+                  <div id="res-retorno-mediador-p1" class="mediator-feedback hidden"></div>
+                </div>
+              </div>
+
+              <!-- VÉU SOCRÁTICO PROGRESSIVO -->
+              <div id="veu-socratico-box" class="socratic-veil-card">
+                <div class="veil-copy">
+                  <strong>Síntese e Mapa protegidos pelo Véu Socrático</strong>
+                  <p>Responda à sondagem de Leitura &amp; Dados acima para ativar seus esquemas antes de comparar com a síntese estruturada.</p>
+                </div>
+                <button type="button" id="btn-consulta-rapida" class="btn-ghost-sm">
+                  Modo Consulta Rápida (sem crédito cognitivo)
+                </button>
+              </div>
+
+              <div id="bloco-sintese-revelada" class="hidden">
+                <div class="content-block">
+                  <div class="block-header">
+                    <h3>Pontos principais</h3>
+                    <span id="hint-click-resumo" class="block-hint">Clique em um item para localizar no original</span>
+                  </div>
+                  <ul id="res-lista-resumo" class="essence-list"></ul>
+                </div>
+
+                <div class="content-block">
+                  <div class="block-header">
+                    <h3>Mapa estrutural</h3>
+                    <button type="button" id="btn-copiar-mapa" class="btn-ghost-sm">Copiar</button>
+                  </div>
+                  <pre id="res-mapa-mental" class="xcode-card"></pre>
+                </div>
+              </div>
+
+              <div class="step-nav-footer">
+                <span></span>
+                <button type="button" id="btn-ir-passo-2" class="btn-primary" data-goto-step="2">
+                  Etapa 2 · Modelagem &amp; Transferência →
+                </button>
+              </div>
+            </div>
+
+            <!-- ETAPA 2: MODELAGEM FÍSICA, SENSIBILIDADE & TRANSFERÊNCIA DE INVARIANTES (FET) -->
+            <div id="estudio-step-2" class="study-step hidden">
+              <div class="reflection-note">
+                <span id="badge-etapa-2-label" class="prisma-badge badge-prisma-elab">PRISMA · Etapa 2 · Modelagem Física (E1–E3)</span>
+                <p id="prisma-elab-pergunta" class="reflection-question"></p>
+                <div class="prisma-active-input">
+                  <textarea
+                    id="res-elaboracao-input"
+                    rows="2"
+                    placeholder="Explique a relação de causa e efeito (ex.: 'aumenta porque...', 'no denominador cai quando...')..."
+                  ></textarea>
+                  <div class="prisma-input-footer">
+                    <button type="button" id="btn-pista-elab" class="btn-ghost-sm">Pergunta-pista (0/3)</button>
+                    <button type="button" id="btn-validar-elaboracao" class="btn-subtle btn-sm">Validar Modelagem</button>
+                  </div>
+                  <div id="prisma-pista-elab-box" class="hint-panel hidden"></div>
+                  <div id="res-retorno-elaboracao" class="mediator-feedback hidden"></div>
+                </div>
+              </div>
+
+              <div class="content-block">
+                <div class="block-header">
+                  <div>
+                    <span class="prisma-badge badge-prisma-elab">Significado Físico &amp; Obra Real</span>
+                    <h3 class="mt-6">Equações e por que importam no canteiro</h3>
+                  </div>
+                  <span class="block-hint">Padronize unidades no SI antes de calcular</span>
+                </div>
+                <div id="res-formulas-grid" class="formulas-stack"></div>
+              </div>
+
+              <div class="connection-card">
+                <span class="prisma-badge badge-prisma-fet">PRISMA · Transferência de Invariantes (FET)</span>
+                <p id="res-transferencia" class="mt-8"></p>
+
+                <div class="prisma-active-input">
+                  <textarea
+                    id="res-ponte-input"
+                    rows="3"
+                    placeholder="Construa sua Conexão Interdisciplinar (mín. 8 palavras): qual princípio físico se conserva ('porque...') e em qual OUTRA matéria ou situação de obra (ex.: muro de arrimo, barragem, fundação, ponte) ele decide a segurança?"
+                  ></textarea>
+                  <div class="prisma-input-footer">
+                    <span class="block-hint">Exige invariante causal + outro domínio de obra</span>
+                    <button type="button" id="btn-salvar-ponte" class="btn-primary btn-sm">Validar Transferência &amp; Destravar Verificação</button>
+                  </div>
+                  <div id="res-retorno-ponte" class="mediator-feedback hidden"></div>
+                </div>
+              </div>
+
+              <div class="step-nav-footer">
+                <button type="button" class="btn-subtle" data-goto-step="1">
+                  ← Etapa 1 · Leitura &amp; Dados
+                </button>
+                <button type="button" id="btn-ir-passo-3" class="btn-primary" data-goto-step="3">
+                  Etapa 3 · Verificação &amp; Decisão →
+                </button>
+              </div>
+            </div>
+
+            <!-- ETAPA 3: VERIFICAÇÃO & DECISÃO, TRAVA PRÉ-CÁLCULO PRISMA & 3 ESTAÇÕES PERSISTIDAS -->
+            <div id="estudio-step-3" class="study-step hidden">
+              <div class="practice-topbar">
+                <div class="practice-counter">
+                  <span id="badge-etapa-3-label" class="prisma-badge badge-prisma-output">PRISMA · Etapa 3 · Verificação &amp; Decisão (O1–O4)</span>
+                  <strong id="quiz-progresso-label">Estação 1 de 3</strong>
+                  <span class="meta-dot" aria-hidden="true">·</span>
+                  <span id="quiz-foco-badge" class="practice-topic">Auditoria SI</span>
+                </div>
+                <div class="practice-arrows">
+                  <button type="button" id="btn-quiz-ant" class="btn-subtle btn-sm">Anterior</button>
+                  <button type="button" id="btn-quiz-prox" class="btn-subtle btn-sm">Próxima</button>
+                </div>
+              </div>
+
+              <div class="practice-stage">
+                <p id="quiz-pergunta-texto" class="practice-question"></p>
+                <div id="quiz-alternativas-bar" class="quiz-alternativas-bar hidden" role="group" aria-label="Alternativas A a E com Trava Anti-Chute"></div>
+
+                <!-- Autoverificação Pré-Cálculo (Trava Pré-Cálculo PRISMA — 3 Gates Obrigatórios) -->
+                <div class="pre-output-checks" aria-label="Autoverificação pré-cálculo">
+                  <span class="pre-check-label">Trava Pré-Cálculo PRISMA (marque os 3 após conferir seu rascunho):</span>
+                  <label class="pre-check-chip"><input type="checkbox" class="pre-check-box" data-gate-idx="0" /><span id="gate-label-0">Dados e contorno conferidos</span></label>
+                  <label class="pre-check-chip"><input type="checkbox" class="pre-check-box" data-gate-idx="1" /><span id="gate-label-1">Unidades homogêneas no SI</span></label>
+                  <label class="pre-check-chip"><input type="checkbox" class="pre-check-box" data-gate-idx="2" /><span id="gate-label-2">Ordem de grandeza plausível</span></label>
+                </div>
+
+                <label class="field">
+                  <span class="field-label">Seu raciocínio autoral (salvo automaticamente por estação)</span>
+                  <textarea
+                    id="quiz-rascunho-input"
+                    rows="3"
+                    placeholder="Escreva seu raciocínio técnico com grandezas, unidades e justificativa antes de comparar..."
+                  ></textarea>
+                </label>
+
+                <div class="practice-actions">
+                  <button type="button" id="btn-pedir-pista" class="btn-subtle">
+                    Pedir Pergunta-Pista (0/3)
+                  </button>
+                  <button type="button" id="btn-revelar-gabarito" class="btn-primary">
+                    Verificar Trava &amp; Comparar
+                  </button>
+                </div>
+                <p id="quiz-unlock-hint" class="practice-unlock-hint">
+                  Trava Pré-Cálculo PRISMA: perguntas-pista guiam sem entregar a resposta. Para comparar, marque os 3 gates e escreva um raciocínio real.
+                </p>
+
+                <div id="quiz-pista-box" class="hint-panel hidden"></div>
+                <div id="quiz-freio-feedback" class="mediator-feedback hidden"></div>
+
+                <div id="quiz-gabarito-wrap" class="answer-wrapper hidden">
+                  <div id="quiz-comparativo-hipotese" class="mediator-feedback hidden"></div>
+
+                  <div class="answer-panel">
+                    <span class="note-eyebrow">Referencial comentado para comparação</span>
+                    <p id="quiz-gabarito-box"></p>
+                  </div>
+
+                  <div class="self-eval-bar">
+                    <span class="self-eval-label">Autonomia Técnica nesta estação — como você chegou à conclusão?</span>
+                    <div class="self-eval-actions">
+                      <button type="button" class="btn-subtle eval-btn" data-score="50">
+                        Precisei revisar
+                      </button>
+                      <button type="button" class="btn-subtle eval-btn" data-score="80">
+                        Com perguntas-pista
+                      </button>
+                      <button type="button" class="btn-primary eval-btn" data-score="100">
+                        Autônomo
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Remediação Socrática Pós-Gargalo (destrava avanço sem duplicar linhas) -->
+                  <div id="prisma-etapas-diag-box" class="ato-diag-box hidden">
+                    <span class="prisma-badge">Diagnóstico PRISMA · Em qual etapa surgiu o gargalo?</span>
+                    <div class="ato-diag-btns">
+                      <button type="button" class="btn-subtle btn-sm" data-etapa-fase="input">
+                        1. Leitura &amp; Dados · SI
+                      </button>
+                      <button type="button" class="btn-subtle btn-sm" data-etapa-fase="elaboracao">
+                        2. Modelagem Física · Equação
+                      </button>
+                      <button type="button" class="btn-subtle btn-sm" data-etapa-fase="saida">
+                        3. Verificação &amp; Decisão · Memorial
+                      </button>
+                    </div>
+                    <div id="ato-remediacao-wrap" class="prisma-active-input hidden">
+                      <p id="ato-remediacao-pergunta" class="reflection-sub"></p>
+                      <textarea id="ato-remediacao-input" rows="2" placeholder="Responda em 1 frase curta o que você ajustaria agora..."></textarea>
+                      <div class="prisma-input-footer">
+                        <span class="block-hint">Consolida o ajuste e avança para a próxima estação</span>
+                        <button type="button" id="btn-concluir-remediacao" class="btn-primary btn-sm">Registrar ajuste &amp; Avançar</button>
+                      </div>
+                    </div>
+                    <div id="ato-diag-feedback" class="mediator-feedback hidden"></div>
+                    <div id="box-revisao-base-prereq" class="revisao-base-prereq-box hidden" aria-live="polite"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ESTAÇÃO AGÊNTICA (OPERAÇÃO 13 · A1 — ORQUESTRAÇÃO SOCRÁTICA AGÊNTICA) -->
+              <div id="bloco-estacao-agentica" class="agentica-box">
+                <div class="prisma-pill-row">
+                  <span class="prisma-badge badge-prisma-agencia">Operação 13 · A1 · Orquestração Socrática Agêntica</span>
+                  <span id="agentica-status-label" class="section-meta">Soberania Humana sobre IA &amp; Software</span>
+                </div>
+                <strong id="agentica-titulo" class="agentica-title">Auditoria Socrática de IA</strong>
+                <blockquote id="agentica-saida-ia" class="agentica-ia-quote"></blockquote>
+                <p id="agentica-pergunta" class="reflection-sub"></p>
+                <div class="prisma-active-input">
+                  <textarea
+                    id="agentica-comando-input"
+                    rows="2"
+                    placeholder="Aponte a falha física/normativa e dê um comando corretivo soberano à IA (ex.: 'Corrija usando tensão efetiva de Terzaghi e recalcule considerando a poropressão...')..."
+                  ></textarea>
+                  <div class="prisma-input-footer">
+                    <span class="block-hint">Exige auditoria técnica + verbo de comando soberano</span>
+                    <button type="button" id="btn-auditar-ia" class="btn-primary btn-sm">Auditar IA &amp; Comandar</button>
+                  </div>
+                  <div id="agentica-feedback" class="mediator-feedback hidden"></div>
+                  <div id="agentica-gabarito-box" class="answer-panel hidden"></div>
+                </div>
+              </div>
+
+              <div class="step-nav-footer">
+                <button type="button" class="btn-subtle" data-goto-step="2">
+                  ← Etapa 2 · Modelagem &amp; Transferência
+                </button>
+                <div class="step-nav-actions-right">
+                  <button type="button" id="btn-comando-ia-footer" class="btn-subtle btn-icon-label">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="8" width="16" height="12" rx="2" />
+                      <path d="M12 4v4" />
+                      <circle cx="9" cy="14" r="1" />
+                      <circle cx="15" cy="14" r="1" />
+                    </svg>
+                    <span>Comando Socrático p/ IA</span>
+                  </button>
+                  <button type="button" id="btn-ponte-humana-footer" class="btn-subtle">
+                    Levar dúvida ao Professor (Ponte com o Professor)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Anotações Pessoais da Aula (Salvas no SQLite + incluídas no PDF/E-mail/WhatsApp) -->
+            <div class="personal-notes-block">
+              <div class="block-header">
+                <span class="field-label">Minhas anotações da aula</span>
+                <button type="button" id="btn-salvar-anotacoes" class="btn-ghost-sm">Salvar anotação</button>
+              </div>
+              <textarea
+                id="res-anotacoes-input"
+                rows="2"
+                placeholder="Anote avisos orais do professor, macetes de prova ou observações suas..."
+              ></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO FÉRIAS: AQUECIMENTO LEVE (YOUTUBE & LEITURAS)                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-ferias" class="tab-panel">
+      <div class="view-header">
+        <div>
+          <h1>Modo Férias</h1>
+          <p id="ferias-summary-line" class="summary-line">
+            Aquecimento leve de 15–25 min para ganhar intuição física antes das aulas
+          </p>
+        </div>
+
+        <div class="filter-controls">
+          <select id="filtro-tipo-ferias" aria-label="Filtrar recomendações de férias">
+            <option value="todos">Vídeos &amp; Leituras</option>
+            <option value="Vídeo YouTube">Só Vídeos YouTube</option>
+            <option value="Leitura Leve">Só Leituras Leves</option>
+          </select>
+          <button type="button" id="btn-renovar-ferias" class="btn-subtle btn-icon-label" title="Avançar agora para a próxima curadoria semanal (renova automaticamente toda segunda-feira)">
+            <span>Próxima semana</span>
+          </button>
+          <button type="button" id="btn-config-email" class="btn-subtle btn-icon-label" title="Definir e-mail para envios e Google Calendar">
+            <span>Configurar e-mail</span>
+          </button>
+          <button type="button" id="btn-email-ferias" class="btn-subtle btn-icon-label" title="Enviar roteiro de férias por e-mail">
+            <span>Enviar p/ meu e-mail</span>
+          </button>
+          <button type="button" id="btn-yt-conta" class="btn-primary btn-icon-label" title="Abrir YouTube com trilha da etapa ativa de Engenharia Civil">
+            <span>Abrir YouTube</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ferias-ciclos-bar" class="glossario-chips-bar ciclo-filter-bar" role="group" aria-label="Filtrar Modo Férias por ciclo da jornada"></div>
+
+      <div id="grid-ferias" class="ferias-grid"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 2: CRONOGRAMA (ESTILO APPLE REMINDERS + PLANEJADOR DE FOCO)     -->
+    <!-- ===================================================================== -->
+    <section id="tab-cronograma" class="tab-panel">
+      <div class="view-header">
+        <div>
+          <h1>Cronograma</h1>
+          <p id="cronograma-summary-line" class="summary-line">0 pendentes · 0 concluídas · 0.0h estudadas</p>
+        </div>
+
+        <div class="filter-controls">
+          <select id="filtro-disciplina-tarefas" aria-label="Filtrar por matéria">
+            <option value="todas">Todas as matérias</option>
+          </select>
+          <select id="filtro-status-tarefas" aria-label="Filtrar por status">
+            <option value="todas">Todas</option>
+            <option value="pendentes">Pendentes</option>
+            <option value="concluidas">Concluídas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="schedule-layout">
+        <!-- Coluna Principal: Calendário Mensal (com Feriados + Google Agenda) + Lista Reminders -->
+        <div class="schedule-main-stack">
+          <section class="surface-card calendar-card" aria-label="Calendário mensal do cronograma">
+            <div class="calendar-topbar">
+              <div class="calendar-month-nav">
+                <button type="button" id="btn-cal-prev" class="btn-subtle btn-sm" aria-label="Mês anterior">‹</button>
+                <h2 id="cal-mes-titulo" class="calendar-month-title">Mês Ano</h2>
+                <button type="button" id="btn-cal-next" class="btn-subtle btn-sm" aria-label="Próximo mês">›</button>
+                <button type="button" id="btn-cal-hoje" class="btn-ghost-sm">Hoje</button>
+              </div>
+
+              <div class="calendar-sync-actions">
+                <button
+                  type="button"
+                  id="btn-abrir-google-agenda"
+                  class="btn-subtle btn-sm"
+                  title="Abrir Google Agenda da sua conta Gmail"
+                >
+                  Google Agenda
+                </button>
+                <a
+                  href="/api/cronograma/calendario.ics"
+                  download="prancheta_civil_cronograma.ics"
+                  class="btn-subtle btn-sm"
+                  title="Baixar arquivo .ics com tarefas e feriados para importar no Google Agenda"
+                >
+                  Exportar .ics
+                </a>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+
+            <div class="calendar-legend">
+              <span class="cal-legend-item"><span class="cal-dot cal-dot-holiday"></span>Feriado nacional</span>
+              <span class="cal-legend-item"><span class="cal-dot cal-dot-exam"></span>Prova</span>
+              <span class="cal-legend-item"><span class="cal-dot cal-dot-task"></span>Tarefa / Lista</span>
+            </div>
+
+            <div id="calendar-day-detail" class="calendar-day-detail hidden"></div>
+          </section>
+
+          <!-- Lista Principal Estilo Apple Reminders -->
+          <div class="surface-card reminders-card">
+            <div id="lista-tarefas" class="reminders-list"></div>
+          </div>
+        </div>
+
+        <!-- Coluna Lateral: Nova Tarefa + Sessão de Foco -->
+        <div class="side-stack">
+          <div class="surface-card">
+            <h2 class="card-title">Nova Tarefa</h2>
+            <form id="form-nova-tarefa" class="clean-form">
+              <label class="field">
+                <span class="field-label">Matéria</span>
+                <select id="tarefa-disciplina" required></select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Descrição</span>
+                <input
+                  type="text"
+                  id="tarefa-titulo"
+                  placeholder="Ex.: Lista 03 — Flexão Simples (NBR 6118)"
+                  required
+                />
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label">Tipo</span>
+                  <select id="tarefa-tipo">
+                    <option value="Lista de Cálculo">Lista de Cálculo</option>
+                    <option value="Prova">Prova</option>
+                    <option value="Leitura / Teoria">Leitura / Teoria</option>
+                    <option value="Laboratório / Projeto">Laboratório / Projeto</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Prazo</span>
+                  <input type="date" id="tarefa-prazo" required />
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label">Prioridade</span>
+                  <select id="tarefa-prioridade">
+                    <option value="Alta">Alta</option>
+                    <option value="Média" selected>Média</option>
+                    <option value="Baixa">Baixa</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span class="field-label">Duração (min)</span>
+                  <input type="number" id="tarefa-tempo" min="5" max="600" step="1" value="60" required />
+                </label>
+              </div>
+
+              <button type="submit" class="btn-primary btn-block">Adicionar ao Cronograma</button>
+            </form>
+          </div>
+
+          <div class="surface-card">
+            <h2 class="card-title">Sessão de Foco</h2>
+            <p class="card-subtitle">Divida seu tempo entre teoria e resolução de exercícios no Timer do topo.</p>
+            <div class="clean-form">
+              <label class="field">
+                <span class="field-label">Matéria</span>
+                <select id="calc-disciplina"></select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Tempo disponível (minutos)</span>
+                <input type="number" id="calc-minutos" min="5" max="480" step="1" value="120" />
+              </label>
+
+              <div id="calc-resultado-box" class="session-preview"></div>
+
+              <div class="field-row">
+                <button type="button" id="btn-enviar-timer" class="btn-primary">
+                  Usar no Timer
+                </button>
+                <button type="button" id="btn-registrar-sessao" class="btn-subtle">
+                  Registrar Horas
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 3: MATÉRIAS (JORNADA P0..P10 DCNs MEC & EQUILÍBRIO TEORIA/CÁLCULO) -->
+    <!-- ===================================================================== -->
+    <section id="tab-disciplinas" class="tab-panel">
+      <div class="view-header">
+        <div>
+          <h1>Matérias</h1>
+          <p id="materias-summary-line" class="summary-line">Equilíbrio recomendado entre teoria e cálculo por disciplina</p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" id="btn-abrir-virada-semestre" class="btn-subtle">
+            Virada de Semestre
+          </button>
+          <button type="button" id="btn-abrir-raiox-prereq" class="btn-subtle">
+            Raio-X Pré-Requisitos
+          </button>
+          <button type="button" id="btn-materias-banco-horas" class="btn-subtle">
+            Banco de Horas / Zerar
+          </button>
+        </div>
+      </div>
+
+      <div id="painel-jornada-periodos" class="surface-card painel-jornada-periodos">
+        <div class="jornada-header-row">
+          <div class="jornada-header-copy">
+            <span class="note-eyebrow">Jornada Engenharia Civil · Vestibular (P0) ao 10º Semestre (DCNs MEC)</span>
+            <h2 class="card-title">Minha Etapa da Jornada (P0 ao 10º)</h2>
+            <p class="section-meta">
+              Escolha um dos 4 blocos da formação (Ingresso P0, Ciclo Básico P1–P4, Profissionalizante P5–P7, Avançado &amp; Obra P8–P10 ou Todas) para inspecionar a prévia DCN e ativar seu semestre sem perder dados.
+            </p>
+          </div>
+          <div id="jornada-etapa-salva-badge" class="jornada-etapa-salva-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>Etapa Atual: 5º Semestre (P5)</span>
+          </div>
+        </div>
+
+        <div
+          id="regua-periodos-jornada"
+          class="regua-periodos-jornada"
+          role="tablist"
+          aria-label="Selecionar etapa da jornada P0 a P10"
+          tabindex="-1"
+        ></div>
+
+        <div id="previa-periodo-box" class="previa-periodo-box" aria-live="polite"></div>
+
+        <div class="jornada-actions-row">
+          <button type="button" id="btn-definir-periodo-e-carregar" class="btn-primary">
+            Definir como Meu Semestre Atual &amp; Carregar Matérias
+          </button>
+          <button type="button" id="btn-apenas-definir-periodo" class="btn-subtle">
+            Apenas Definir como Etapa Atual
+          </button>
+        </div>
+
+        <details class="text-disclosure jornada-macro-disclosure">
+          <summary>Expansão rápida por macro-ciclo (Básico, Profissionalizante, Avançado)</summary>
+          <div class="ciclo-expand-bar ciclo-expand-nested">
+            <div class="ciclo-expand-info">
+              <strong>Expandir Grade por Macro-Ciclo (1º ao 10º Semestre)</strong>
+              <span class="section-meta">Adiciona apenas matérias novas do bloco inteiro sem apagar nada da grade atual.</span>
+            </div>
+            <div class="ciclo-expand-controls">
+              <select id="select-ciclo-grade" aria-label="Selecionar ciclo de Engenharia Civil">
+                <option value="basico">Ciclo Básico · 1º ao 4º Semestres</option>
+                <option value="profissionalizante" selected>Ciclo Profissionalizante · 5º ao 7º Semestres</option>
+                <option value="avancado">Ciclo Avançado &amp; Obra · 8º ao 10º Semestres</option>
+              </select>
+              <button type="button" id="btn-aplicar-ciclo-grade" class="btn-subtle">
+                Adicionar Matérias do Ciclo
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <details id="painel-calibrador-sisu" class="surface-card sisu-calibrador-card">
+        <summary class="sisu-calibrador-summary">
+          <div class="sisu-summary-copy">
+            <span class="note-eyebrow">Ingresso P0 · Simulador de Pesos SiSU Engenharia Civil</span>
+            <strong class="sisu-summary-title">Calibrador de Pesos SiSU &amp; Alavancas P0</strong>
+          </div>
+          <span id="sisu-badge-media" class="sisu-badge-media">Média: —</span>
+        </summary>
+        <div class="sisu-calibrador-body">
+          <div class="sisu-top-controls">
+            <label class="field">
+              <span class="field-label">Preset de Pesos da Universidade</span>
+              <select id="sisu-preset-pesos" aria-label="Selecionar preset de pesos SiSU">
+                <option value="padrao_eng_civil">Padrão Engenharia Civil (3 / 3 / 2 / 1 / 1)</option>
+                <option value="foco_exatas_pesado">Foco Exatas Pesado (4 / 3 / 2 / 1 / 1)</option>
+                <option value="pesos_iguais">Pesos Iguais (1 / 1 / 1 / 1 / 1)</option>
+                <option value="customizado">Pesos Customizados</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Nota de Corte de Referência (0–1000)</span>
+              <input type="number" id="sisu-nota-corte" min="0" max="1000" step="0.5" value="740" />
+            </label>
+          </div>
+
+          <div class="sisu-grid" aria-label="Notas e pesos por área do ENEM">
+            <div class="sisu-area-row">
+              <span class="sisu-area-nome">Matemática</span>
+              <input type="number" id="sisu-nota-matematica" class="sisu-nota-input" min="0" max="1000" step="1" value="720" aria-label="Nota Matemática" />
+              <input type="number" id="sisu-peso-matematica" class="sisu-peso-input" min="0.5" max="5" step="0.5" value="3" aria-label="Peso Matemática" />
+            </div>
+            <div class="sisu-area-row">
+              <span class="sisu-area-nome">Natureza</span>
+              <input type="number" id="sisu-nota-natureza" class="sisu-nota-input" min="0" max="1000" step="1" value="690" aria-label="Nota Natureza" />
+              <input type="number" id="sisu-peso-natureza" class="sisu-peso-input" min="0.5" max="5" step="0.5" value="3" aria-label="Peso Natureza" />
+            </div>
+            <div class="sisu-area-row">
+              <span class="sisu-area-nome">Redação</span>
+              <input type="number" id="sisu-nota-redacao" class="sisu-nota-input" min="0" max="1000" step="20" value="780" aria-label="Nota Redação" />
+              <input type="number" id="sisu-peso-redacao" class="sisu-peso-input" min="0.5" max="5" step="0.5" value="2" aria-label="Peso Redação" />
+            </div>
+            <div class="sisu-area-row">
+              <span class="sisu-area-nome">Linguagens</span>
+              <input type="number" id="sisu-nota-linguagens" class="sisu-nota-input" min="0" max="1000" step="1" value="630" aria-label="Nota Linguagens" />
+              <input type="number" id="sisu-peso-linguagens" class="sisu-peso-input" min="0.5" max="5" step="0.5" value="1" aria-label="Peso Linguagens" />
+            </div>
+            <div class="sisu-area-row">
+              <span class="sisu-area-nome">Humanas</span>
+              <input type="number" id="sisu-nota-humanas" class="sisu-nota-input" min="0" max="1000" step="1" value="650" aria-label="Nota Humanas" />
+              <input type="number" id="sisu-peso-humanas" class="sisu-peso-input" min="0.5" max="5" step="0.5" value="1" aria-label="Peso Humanas" />
+            </div>
+          </div>
+
+          <div id="sisu-resultado-box" class="sisu-resultado-box" aria-live="polite"></div>
+
+          <div class="sisu-actions-row">
+            <button type="button" id="btn-salvar-sisu" class="btn-primary">
+              Salvar Simulação SiSU
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <div id="barra-filtro-grade" class="surface-card barra-filtro-grade">
+        <div class="barra-filtro-controls">
+          <label class="filtro-grade-field">
+            <span class="field-label">Escopo da Grade</span>
+            <select id="filtro-escopo-grade" aria-label="Filtrar grade por etapa">
+              <option value="todas" selected>Todas da Minha Grade</option>
+              <option value="ativo">Meu Semestre Atual</option>
+              <option value="selecionado">Semestre Selecionado na Régua</option>
+            </select>
+          </label>
+          <label class="filtro-grade-field">
+            <span class="field-label">Status na Grade</span>
+            <select id="filtro-status-grade" aria-label="Filtrar grade por status">
+              <option value="todos" selected>Todos os Status</option>
+              <option value="cursando">Cursando</option>
+              <option value="concluida">Concluída</option>
+              <option value="planejada">Planejada</option>
+            </select>
+          </label>
+        </div>
+        <span id="filtro-grade-resumo" class="section-meta">Mostrando todas as matérias</span>
+      </div>
+
+      <div class="subjects-layout">
+        <div id="grid-disciplinas" class="subjects-grid"></div>
+
+        <div class="surface-card">
+          <h2 class="card-title">Nova Matéria</h2>
+          <p class="card-subtitle">Adicione disciplinas do Vestibular (P0), do 1º ao 10º semestre ou optativas.</p>
+          <form id="form-nova-disciplina" class="clean-form">
+            <label class="field">
+              <span class="field-label">Nome da disciplina</span>
+              <input type="text" id="disc-nome" placeholder="Ex.: Instalações Hidráulico-Sanitárias" required />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Etapa / Semestre</span>
+                <select id="disc-semestre">
+                  <option value="Vestibular (P0)">Vestibular (P0)</option>
+                  <option value="1º Semestre">1º Semestre</option>
+                  <option value="2º Semestre">2º Semestre</option>
+                  <option value="3º Semestre">3º Semestre</option>
+                  <option value="4º Semestre">4º Semestre</option>
+                  <option value="5º Semestre" selected>5º Semestre</option>
+                  <option value="6º Semestre">6º Semestre</option>
+                  <option value="7º Semestre">7º Semestre</option>
+                  <option value="8º Semestre">8º Semestre</option>
+                  <option value="9º Semestre">9º Semestre</option>
+                  <option value="10º Semestre">10º Semestre</option>
+                  <option value="Optativa / Eletiva">Optativa / Eletiva</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Status na Grade</span>
+                <select id="disc-status-grade">
+                  <option value="cursando" selected>Cursando</option>
+                  <option value="concluida">Concluída</option>
+                  <option value="planejada">Planejada</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Área</span>
+              <select id="disc-eixo">
+                <option value="Ciências Básicas">Ciências Básicas</option>
+                <option value="Representação &amp; BIM">Representação &amp; BIM</option>
+                <option value="Computação &amp; Modelagem">Computação &amp; Modelagem</option>
+                <option value="Estruturas" selected>Estruturas</option>
+                <option value="Geotecnia">Geotecnia</option>
+                <option value="Hidráulica &amp; Saneamento">Hidráulica &amp; Saneamento</option>
+                <option value="Construção &amp; Materiais">Construção &amp; Materiais</option>
+                <option value="Infraestrutura &amp; Transportes">Infraestrutura &amp; Transportes</option>
+                <option value="Gestão &amp; Obra">Gestão &amp; Obra</option>
+                <option value="Projeto Final">Projeto Final</option>
+              </select>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Professor(a) <span class="optional-tag">(opcional)</span></span>
+                <input type="text" id="disc-professor-nome" maxlength="120" placeholder="Ex.: Prof. Carlos Silva" />
+              </label>
+              <label class="field">
+                <span class="field-label">E-mail do Professor <span class="optional-tag">(opcional)</span></span>
+                <input type="email" id="disc-professor-email" maxlength="140" placeholder="Endereço de e-mail institucional do(a) docente" />
+              </label>
+            </div>
+
+            <label class="field">
+              <div class="range-header">
+                <span class="field-label">Proporção de estudo</span>
+                <span id="label-split-disc" class="range-value">30% Teoria · 70% Cálculo</span>
+              </div>
+              <input type="range" id="disc-pct-teoria" min="10" max="80" step="5" value="30" />
+            </label>
+
+            <label class="field field-color-inline">
+              <span class="field-label">Cor de identificação</span>
+              <input type="color" id="disc-cor" value="#0071e3" class="color-swatch-input" />
+            </label>
+
+            <button type="submit" class="btn-primary btn-block">Adicionar Matéria</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 5: GUIA DE USO & GLOSSÁRIO GERAL (PRISMA + JORNADA P0–P10)      -->
+    <!-- ===================================================================== -->
+    <section id="tab-guia" class="tab-panel">
+      <div class="view-header">
+        <div>
+          <h1>Manual &amp; Glossário</h1>
+          <p id="guia-summary-line" class="summary-line">
+            Como usar o Prancheta Civil como auxiliar de estudos com a Metodologia PRISMA e consultar termos técnicos
+          </p>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Modo do Guia">
+          <button type="button" class="seg-btn active" id="btn-subtab-manual" data-guia-subtab="manual">
+            Manual de Uso
+          </button>
+          <button type="button" class="seg-btn" id="btn-subtab-glossario" data-guia-subtab="glossario">
+            Glossário Geral
+          </button>
+        </div>
+      </div>
+
+      <div id="guia-license-banner" class="surface-card license-statement-banner">
+        <span class="note-eyebrow">Licença Modelo B · PolyForm Noncommercial 1.0.0 + CC-BY-NC-ND-4.0</span>
+        <p class="license-statement-text">
+          Uso 100% gratuito por estudantes, professores e pesquisa acadêmica sem fins lucrativos. É expressamente proibido qualquer uso comercial, oferta SaaS, adaptação corporativa ou exploração do código e da Metodologia PRISMA por EdTechs, plataformas comerciais de ensino e empresas sem licença comercial prévia e por escrito do titular.
+        </p>
+      </div>
+
+      <article id="guia-carta-editorial" class="surface-card editorial-origin-card" aria-labelledby="guia-carta-editorial-titulo">
+        <span class="note-eyebrow">Origem &amp; Propósito · Metodologia PRISMA</span>
+        <h2 id="guia-carta-editorial-titulo" class="editorial-origin-heading">Quem criou o Prancheta Civil — e por que ele existe</h2>
+        <p class="editorial-origin-text">
+          Minha trajetória profissional sempre esteve dedicada ao ensino mediado, ao desenvolvimento da autonomia cognitiva e à investigação de como instrumentos bem desenhados ajudam uma pessoa a estruturar o próprio pensamento — dialogando com a tradição aberta de Sócrates, George Pólya, Lev Vygotsky, Pierre Rabardel, Barry Zimmerman, Michelene Chi e David Perkins &amp; Gavriel Salomon.
+        </p>
+        <p class="editorial-origin-text">
+          O Prancheta Civil nasceu em casa, de uma necessidade real: apoiar de perto meu irmão, estudante de Engenharia Civil, diante de apostilas extensas, listas de cálculo e fotos de lousa, substituindo tanto a leitura passiva de PDFs quanto os atalhos acríticos de IA por compreensão física duradoura, domínio das grandezas SI e soberania intelectual sobre softwares e agentes (A1).
+        </p>
+        <p class="editorial-origin-text">
+          Por convicção educacional, disponibilizo esta ferramenta sob o Modelo B Não-Comercial: o uso é 100% gratuito para estudantes, professores e pesquisa acadêmica sem fins lucrativos, sendo expressamente proibido qualquer uso comercial, oferta SaaS ou exploração por EdTechs e empresas.
+        </p>
+        <p class="editorial-origin-signature">— Guy Leite Junior</p>
+      </article>
+
+      <!-- SUB-PAINEL A: MANUAL DE USO DO PRANCHETA CIVIL -->
+      <div id="guia-painel-manual" class="guia-panel">
+        <div class="surface-card guia-hero-card">
+          <div>
+            <span id="guia-etapa-badge" class="prisma-badge badge-prisma-input">Roteiro de Estudo Ativo · Jornada P0–P10</span>
+            <h2 class="guia-hero-title">Como tirar o máximo do Prancheta Civil todos os dias</h2>
+            <p class="guia-hero-text">
+              O aplicativo foi projetado para substituir a leitura passiva de PDFs por um ciclo de
+              <strong>Leitura &amp; Dados → Modelagem Física → Verificação &amp; Decisão</strong>. Siga os 6 passos abaixo para transformar cada aula,
+              lousa ou apostila em memória de longo prazo para provas e canteiro de obras.
+            </p>
+          </div>
+          <div class="guia-hero-actions">
+            <button type="button" id="btn-guia-ir-estudar" class="btn-primary">Ir para Novo Estudo</button>
+            <button type="button" id="btn-guia-abrir-glossario" class="btn-subtle">Abrir Glossário Geral</button>
+          </div>
+        </div>
+
+        <div id="grid-manual-uso" class="manual-grid"></div>
+      </div>
+
+      <!-- SUB-PAINEL B: GLOSSÁRIO GERAL (BUSCA + FILTRO POR CATEGORIA) -->
+      <div id="guia-painel-glossario" class="guia-panel hidden">
+        <div class="surface-card glossario-toolbar-card">
+          <div class="glossario-search-row">
+            <input
+              type="text"
+              id="input-busca-glossario"
+              class="glossario-search-input"
+              placeholder="Buscar termo, fórmula ou norma (ex.: Terzaghi, NBR 6118, L⁴, MPa, FET, Véu Socrático)..."
+              aria-label="Buscar no glossário geral"
+            />
+            <span id="glossario-count" class="section-meta">0 verbetes</span>
+          </div>
+          <div id="glossario-ciclos-bar" class="glossario-chips-bar ciclo-filter-bar" role="group" aria-label="Filtrar glossário por ciclo da jornada"></div>
+          <div id="glossario-categorias-bar" class="glossario-chips-bar" role="group" aria-label="Filtrar glossário por categoria"></div>
+        </div>
+
+        <div id="grid-glossario" class="glossario-grid"></div>
+      </div>
+    </section>
+  </main>
+
+      <!-- PAINEL DIREITO RETRÁTIL (380PX): TUTOR PRISMA LADO A LADO + HITL + CONFIG -->
+      <aside
+        id="mediador-drawer"
+        class="mediador-drawer hidden"
+        aria-label="Tutor PRISMA — Tutor Socrático Offline"
+      >
+        <div class="mediador-header">
+          <div class="mediador-title-wrap">
+            <span class="mediador-title">Tutor PRISMA</span>
+            <span class="prisma-badge badge-prisma-agencia">Maiêutico</span>
+          </div>
+          <div class="mediador-header-actions">
+            <button
+              type="button"
+              id="btn-mediador-stop-tts"
+              class="btn-ghost-sm mediador-stop-tts hidden"
+              aria-label="Parar leitura em voz alta"
+            >
+              Parar fala
+            </button>
+            <button
+              type="button"
+              id="btn-mediador-config"
+              class="mediador-icon-btn"
+              aria-label="Configurações de voz e motor do Tutor"
+              aria-expanded="false"
+              title="Configurações do Tutor"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="btn-mediador-fechar"
+              class="mediador-icon-btn"
+              aria-label="Fechar painel Tutor PRISMA"
+              title="Fechar painel"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAINEL DE CONFIGURAÇÕES COM SWITCHES .ios-toggle (>= 44px) -->
+        <div id="mediador-settings-pane" class="mediador-settings-pane hidden" aria-label="Preferências do Tutor PRISMA">
+          <div class="mediador-setting-row">
+            <div class="mediador-setting-copy">
+              <strong>Resposta por voz</strong>
+              <span>Leitura local em português via Web Speech API</span>
+            </div>
+            <button type="button" id="toggle-mediador-voz" class="ios-toggle" role="switch" aria-checked="false" aria-label="Ativar resposta por voz">
+              <span class="ios-toggle-thumb"></span>
+            </button>
+          </div>
+
+          <div class="mediador-voice-controls">
+            <label class="field">
+              <span class="field-label">Voz local (pt-BR)</span>
+              <select id="mediador-voice-select" aria-label="Selecionar voz local pt-BR">
+                <option value="">Voz padrão do navegador (pt-BR)</option>
+              </select>
+            </label>
+            <button type="button" id="btn-mediador-ouvir-amostra" class="btn-subtle btn-sm">
+              Ouvir amostra
+            </button>
+          </div>
+
+          <div class="mediador-setting-row">
+            <div class="mediador-setting-copy">
+              <strong>Modo discreto</strong>
+              <span>Silencia voz automática e métricas em público</span>
+            </div>
+            <button type="button" id="toggle-mediador-discreto" class="ios-toggle" role="switch" aria-checked="false" aria-label="Ativar modo discreto">
+              <span class="ios-toggle-thumb"></span>
+            </button>
+          </div>
+
+          <div class="mediador-setting-row">
+            <div class="mediador-setting-copy">
+              <strong>Motor Socrático</strong>
+              <span><span class="micro-tag micro-tag-accent">PRISMA Local · Offline</span></span>
+            </div>
+            <button type="button" id="toggle-mediador-motor" class="ios-toggle" role="switch" aria-checked="true" aria-label="Ativar Motor Socrático PRISMA Local">
+              <span class="ios-toggle-thumb"></span>
+            </button>
+          </div>
+
+          <div class="mediador-setting-action-row">
+            <button type="button" id="btn-mediador-testar" class="btn-subtle btn-sm">
+              Testar Tutor
+            </button>
+            <span id="mediador-health-status" class="section-meta">Offline-First pronto</span>
+          </div>
+
+          <div class="mediador-setting-row">
+            <div class="mediador-setting-copy">
+              <strong>Avisos proativos</strong>
+              <span>Destacar provas e listas críticas próximas</span>
+            </div>
+            <button type="button" id="toggle-mediador-proativo" class="ios-toggle" role="switch" aria-checked="true" aria-label="Ativar avisos proativos">
+              <span class="ios-toggle-thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÁREA DE DIÁLOGO MAIÊUTICO + HISTÓRICO COLAPSÁVEL + RASCUNHO HITL -->
+        <div id="mediador-chat-body" class="mediador-chat-body">
+          <div class="mediador-history-bar">
+            <button type="button" id="btn-mediador-historico" class="btn-ghost-sm hidden">
+              Ver histórico (0 anteriores)
+            </button>
+            <span id="mediador-context-label" class="mediador-context-pill">Contexto: Hoje</span>
+          </div>
+
+          <div id="mediador-messages" class="mediador-messages" aria-live="polite"></div>
+          <div id="mediador-hitl-slot" class="mediador-hitl-slot"></div>
+        </div>
+
+        <div class="mediador-chips" aria-label="Ações socráticas rápidas">
+          <button type="button" class="pill-btn" data-mediador-chip="pista">Pista Socrática</button>
+          <button type="button" class="pill-btn" data-mediador-chip="si">Auditoria SI</button>
+          <button type="button" class="pill-btn" data-mediador-chip="comando_ia">Prompt IA (A1)</button>
+          <button type="button" class="pill-btn" data-mediador-chip="ponte">Ponte Professor</button>
+          <button type="button" class="pill-btn" data-mediador-chip="revisao">Sugerir Revisão</button>
+        </div>
+
+        <form id="form-mediador-chat" class="mediador-input-form">
+          <input
+            type="text"
+            id="mediador-input"
+            placeholder="Descreva sua premissa ou dúvida técnica (anti-cola)..."
+            aria-label="Mensagem para o Tutor PRISMA"
+            autocomplete="off"
+          />
+          <button type="submit" id="btn-mediador-enviar" class="btn-primary mediador-send-btn" aria-label="Enviar ao Tutor">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </form>
+      </aside>
+      </div>
+    </div>
+
+    <!-- BOTTOM TAB BAR MOBILE (360PX–430PX · 5 DESTINOS · ZONA DO POLEGAR) -->
+    <nav id="mobile-tab-bar" class="mobile-tab-bar" aria-label="Navegação rápida mobile">
+      <button type="button" class="mobile-tab-btn active" data-mobile-nav="hoje">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+        <span>Hoje</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" data-mobile-nav="biblioteca">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        </svg>
+        <span>Estudar</span>
+      </button>
+      <button type="button" class="mobile-tab-btn mobile-tab-cta" data-mobile-nav="captura" aria-label="Capturar nova lousa ou estudo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span>Novo</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" data-mobile-nav="mediador">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5Z" />
+        </svg>
+        <span>Tutor</span>
+      </button>
+      <button type="button" class="mobile-tab-btn" data-mobile-nav="mais">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL BUSCA RÁPIDA (CMD+K / CTRL+K) -->
+  <div id="modal-busca-rapida" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="busca-rapida-title">
+    <div class="confirm-modal-card quick-search-modal">
+      <div class="quick-search-head">
+        <h2 id="busca-rapida-title" class="confirm-modal-title">Busca Rápida</h2>
+        <button type="button" id="btn-fechar-busca-rapida" class="btn-ghost-sm">Esc</button>
+      </div>
+      <input
+        type="search"
+        id="input-busca-rapida"
+        placeholder="Buscar estudos, matérias, tarefas ou glossário (ex.: Terzaghi, NBR 6118)..."
+        aria-label="Campo de busca rápida"
+        autocomplete="off"
+      />
+      <div id="resultados-busca-rapida" class="quick-search-results"></div>
+    </div>
+  </div>
+
+  <!-- POPOVER NOTIFICAÇÕES (PROVAS E ENTREGAS <= 7 DIAS) -->
+  <div id="notificacoes-popover" class="floating-popover hidden" role="dialog" aria-label="Provas e entregas próximas">
+    <div class="floating-popover-head">
+      <strong>Provas &amp; Entregas (7 dias)</strong>
+      <button type="button" id="btn-fechar-notificacoes" class="btn-ghost-sm">Fechar</button>
+    </div>
+    <div id="lista-notificacoes-popover" class="floating-popover-body"></div>
+  </div>
+
+  <!-- POPOVER SAÚDE & BUFFER (SQLITE, RAPIDOCR, BUFFER FIFO & VERSÃO/ATUALIZAÇÕES) -->
+  <div id="health-popover" class="floating-popover hidden" role="dialog" aria-label="Saúde do sistema, versão e buffer de fotos">
+    <div class="floating-popover-head">
+      <strong>Saúde &amp; Buffer Local</strong>
+      <button type="button" id="btn-fechar-health" class="btn-ghost-sm">Fechar</button>
+    </div>
+    <div id="health-popover-body" class="floating-popover-body"></div>
+    <div class="health-update-section">
+      <div class="health-update-head">
+        <strong>Versão &amp; Atualizações</strong>
+        <span id="health-build-meta" class="micro-tag micro-tag-accent">v3.0.0 · local</span>
+      </div>
+      <p id="update-check-status" class="section-meta">Verificação manual sob demanda (zero conexão externa no boot).</p>
+      <button type="button" id="btn-verificar-update" class="btn-subtle btn-block">
+        Verificar atualização agora
+      </button>
+      <div class="mediador-setting-row health-update-optin-row">
+        <div class="mediador-setting-copy">
+          <strong>Checagem semanal (opt-in)</strong>
+          <span>Modo standalone (1x a cada 7 dias, zero telemetria)</span>
+        </div>
+        <button type="button" id="toggle-update-semanal" class="ios-toggle" role="switch" aria-checked="false" aria-label="Ativar verificação semanal de atualização">
+          <span class="ios-toggle-thumb"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPOVER BACKUP & CONTA -->
+  <div id="conta-popover" class="floating-popover hidden" role="dialog" aria-label="Backup e conta">
+    <div class="floating-popover-head">
+      <strong>Backup &amp; Conta</strong>
+      <button type="button" id="btn-fechar-conta" class="btn-ghost-sm">Fechar</button>
+    </div>
+    <div class="floating-popover-body conta-popover-actions">
+      <button type="button" id="btn-conta-sync-offline" class="btn-subtle btn-block">
+        Sync Offline PC &lt;-&gt; Celular (v3.1)
+      </button>
+      <a href="/api/backup-json" class="btn-subtle btn-block" download title="Baixar backup local v3.0 em JSON">
+        Baixar Backup JSON
+      </a>
+      <button type="button" id="btn-conta-restaurar" class="btn-subtle btn-block">
+        Restaurar Backup JSON
+      </button>
+      <button
+        type="button"
+        id="btn-logout"
+        class="btn-subtle btn-block logout-btn hidden"
+        aria-label="Sair da sessão"
+        title="Sair da sessão"
+      >
+        Sair da Sessão
+      </button>
+    </div>
+  </div>
+
+  <!-- SHEET MOBILE "MAIS" -->
+  <div id="mobile-mais-sheet" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-mais-title">
+    <div class="confirm-modal-card mobile-mais-card">
+      <div class="floating-popover-head">
+        <h2 id="mobile-mais-title" class="confirm-modal-title">Mais Opções</h2>
+        <button type="button" id="btn-fechar-mobile-mais" class="btn-ghost-sm">Fechar</button>
+      </div>
+      <div class="mobile-mais-grid">
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-tab="tab-cronograma">
+          <span>Cronograma</span>
+          <span id="mobile-tarefas-badge" class="sidebar-badge hidden">0</span>
+        </button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-tab="tab-disciplinas"><span>Matérias</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-tab="tab-ferias"><span>Modo Férias</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-tab="tab-guia"><span>Manual &amp; Glossário</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-action="tema"><span>Aparência (6 temas)</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-action="perfil-sugestoes"><span>Perfil &amp; Sugestões</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-action="saude"><span>Saúde &amp; Buffer</span></button>
+        <button type="button" class="btn-subtle mobile-mais-item" data-mais-action="conta"><span>Backup &amp; Conta</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL APPLE DE VERIFICAÇÃO E CONFIRMAÇÃO DE EXCLUSÃO -->
+  <div
+    id="modal-confirmar-exclusao"
+    class="confirm-modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+  >
+    <div class="confirm-modal-card">
+      <div class="confirm-modal-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <h2 id="confirm-modal-title" class="confirm-modal-title">Confirmar exclusão</h2>
+      <p id="confirm-modal-alvo" class="confirm-modal-target"></p>
+      <p id="confirm-modal-aviso" class="confirm-modal-warning"></p>
+
+      <label class="confirm-check-row" for="confirm-modal-check">
+        <input type="checkbox" id="confirm-modal-check" />
+        <span id="confirm-modal-check-label">Tenho certeza que desejo excluir permanentemente.</span>
+      </label>
+
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-confirm-cancelar" class="btn-subtle">Cancelar</button>
+        <button type="button" id="btn-confirm-excluir" class="btn-danger-solid" disabled>
+          Excluir definitivamente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EXPLICATIVO: METODOLOGIA PRISMA NO PRANCHETA CIVIL -->
+  <div
+    id="modal-guia-prisma"
+    class="confirm-modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guia-prisma-title"
+  >
+    <div class="confirm-modal-card prisma-guide-modal">
+      <span class="prisma-badge">Metodologia PRISMA · Instrumentação Socrática</span>
+      <h2 id="guia-prisma-title" class="confirm-modal-title">Como o PRISMA funciona neste app</h2>
+      <p class="confirm-modal-warning">
+        Um software não substitui seu professor — o <strong>PRISMA</strong> (<em>Protocolo de Instrumentação Socrática e Modelagem Autônoma</em>) atua como um <strong>instrumento óptico para o seu raciocínio</strong>, fundamentado em ciência cognitiva aberta (Sócrates, Pólya, Vygotsky, Rabardel, Zimmerman, Chi e Perkins &amp; Salomon):
+      </p>
+      <ul class="prisma-guide-list">
+        <li><strong>1. Leitura &amp; Dados (I1–I4):</strong> você define seu foco e objetivo (FET) e levanta dados/unidades SI antes de desvelar a síntese.</li>
+        <li><strong>2. Modelagem Física &amp; Transferência (E1–E4):</strong> você explica o mecanismo físico (expoentes, denominadores) e conecta o invariante a outra disciplina ou obra real.</li>
+        <li><strong>3. Verificação &amp; Decisão (O1–O4):</strong> 3 estações socráticas com escada de 3 perguntas-pista (que guiam sem entregar resposta) e a Trava Pré-Cálculo PRISMA (3 gates obrigatórios).</li>
+        <li><strong>4. Operação 13 · Regência Agêntica (A1):</strong> inverte o vetor socrático — você audita respostas simuladas de IA/software, emite comandos corretivos soberanos e gera prompts <strong>Comando Socrático p/ IA</strong> proibindo cola pronta.</li>
+        <li><strong>5. Sinalização &amp; Ponte com o Professor:</strong> cada avanço cognitivo é sinalizado e registrado; quando surgir um impasse real, o botão <strong>Ponte com o Professor</strong> gera uma pergunta calibrada para levar ao seu docente ou monitor.</li>
+      </ul>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-fechar-guia-prisma" class="btn-primary">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COMANDO SOCRÁTICO P/ IA EXTERNA (OPERAÇÃO 13 · A1) -->
+  <div id="modal-comando-ia" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="comando-ia-title">
+    <div class="confirm-modal-card prisma-guide-modal">
+      <span class="prisma-badge badge-prisma-agencia">Operação 13 · A1 · Soberania Humana sobre IA</span>
+      <h2 id="comando-ia-title" class="confirm-modal-title">Comando Socrático p/ IA Externa</h2>
+      <p class="confirm-modal-warning">Copie este prompt soberano para qualquer IA externa — ele proíbe resposta pronta e obriga a IA a auditar suas premissas:</p>
+      <p id="comando-ia-aviso-etapas" class="comando-ia-aviso-etapas hidden" role="note">
+        Dica PRISMA: sua Etapa 1 (Leitura &amp; Dados SI) ainda não foi preenchida. O trecho extraído da fonte já foi incluído na seção 0 do prompt, mas registrar suas grandezas antes deixa a auditoria da IA muito mais precisa.
+      </p>
+      <textarea id="comando-ia-texto" rows="10" class="ponte-humana-textarea" readonly></textarea>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-cmd-ia-copiar" class="btn-subtle">Copiar Prompt</button>
+        <button type="button" id="btn-cmd-ia-fechar" class="btn-primary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PONTE COM O PROFESSOR (PERGUNTA SOCRÁTICA CALIBRADA PARA PROFESSOR / MONITOR) -->
+  <div id="modal-ponte-humana" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ponte-humana-title">
+    <div class="confirm-modal-card prisma-guide-modal ponte-humana-modal">
+      <span class="prisma-badge badge-prisma-fet">PRISMA · Ponte com o Professor</span>
+      <h2 id="ponte-humana-title" class="confirm-modal-title">Protocolo para Professor, Monitor ou Colega</h2>
+      <p class="confirm-modal-warning">Leve seu raciocínio estruturado e uma pergunta precisa para qualificar o diálogo humano:</p>
+      <div id="ponte-humana-destinatario" class="ponte-humana-destinatario hidden" role="status"></div>
+      <label class="field ponte-humana-field" for="ponte-humana-duvida-input">
+        <span class="field-label">Sua dúvida ou pergunta específica para o(a) professor(a)</span>
+        <textarea
+          id="ponte-humana-duvida-input"
+          rows="3"
+          class="ponte-humana-duvida-textarea"
+          placeholder="Escreva ou ajuste aqui o ponto específico da aula, exercício ou norma que deseja esclarecer..."
+        ></textarea>
+      </label>
+      <div class="ponte-humana-opcoes-grid">
+        <label class="ponte-humana-check-row" for="chk-ph-identificacao">
+          <input type="checkbox" id="chk-ph-identificacao" checked />
+          <span>Incluir minha identificação acadêmica na mensagem</span>
+        </label>
+        <label class="ponte-humana-check-row" for="chk-ph-convite-docente">
+          <input type="checkbox" id="chk-ph-convite-docente" checked />
+          <span>Incluir nota apresentando o Prancheta Civil ao(à) professor(a)</span>
+        </label>
+      </div>
+      <label class="field ponte-humana-field" for="ponte-humana-texto">
+        <span class="field-label">Mensagem final pronta para envio <span class="optional-tag">(editável)</span></span>
+        <textarea id="ponte-humana-texto" rows="9" class="ponte-humana-textarea"></textarea>
+      </label>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-ph-copiar" class="btn-subtle">Copiar</button>
+        <button type="button" id="btn-ph-email" class="btn-subtle">Enviar por E-mail</button>
+        <button type="button" id="btn-ph-whatsapp" class="btn-subtle">WhatsApp</button>
+        <button type="button" id="btn-ph-fechar" class="btn-primary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SISTEMA: BANCO DE HORAS ESTUDADAS & RESET SEGURO (IMP-018d) -->
+  <div id="modal-banco-horas" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="banco-horas-title">
+    <div class="confirm-modal-card prisma-guide-modal banco-horas-modal">
+      <div class="floating-popover-head">
+        <div>
+          <span class="prisma-badge badge-prisma-input">Banco de Horas · Tempo Real</span>
+          <h2 id="banco-horas-title" class="confirm-modal-title">Horas Estudadas por Matéria</h2>
+        </div>
+        <button type="button" id="btn-fechar-banco-horas" class="btn-ghost-sm" aria-label="Fechar Banco de Horas">
+          Fechar
+        </button>
+      </div>
+      <p class="section-meta">
+        Total acumulado: <strong id="banco-horas-total">0.0h</strong> · Zerar horas nunca apaga seus estudos, lousas, tarefas ou maturidade PRISMA.
+      </p>
+      <div id="banco-horas-lista" class="banco-horas-lista" aria-live="polite"></div>
+      <div class="confirm-modal-actions banco-horas-footer-actions">
+        <button type="button" id="btn-banco-horas-ir-materias" class="btn-subtle">Ir para Matérias</button>
+        <button type="button" id="btn-zerar-todas-horas" class="btn-subtle btn-danger-subtle">Zerar Todas as Horas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SISTEMA: SYNC BIDIRECIONAL OFFLINE PC <-> CELULAR (.prancheta-sync.json v3.1 · IMP-019) -->
+  <div id="modal-sync-offline" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sync-offline-title">
+    <div class="confirm-modal-card prisma-guide-modal sync-offline-modal">
+      <div class="floating-popover-head">
+        <div>
+          <span class="prisma-badge badge-prisma-input">Zero Nuvem · Loopback 127.0.0.1</span>
+          <h2 id="sync-offline-title" class="confirm-modal-title">Sincronização Assíncrona PC &lt;-&gt; Celular (v3.1)</h2>
+        </div>
+        <button type="button" id="btn-fechar-sync-offline" class="btn-ghost-sm" aria-label="Fechar modal de sincronização">
+          Fechar
+        </button>
+      </div>
+      <p class="section-meta">
+        Um atualiza o outro sem servidor externo nem abertura de rede local: exporte o pacote <code>.prancheta-sync.json</code> para o Caderno Móvel Offline e importe de volta para mesclar tarefas, anotações e processar fotos de lousa no <strong>RapidOCR</strong> local.
+      </p>
+      <div class="sync-offline-block">
+        <h3 class="card-title">1. Enviar do Computador para o Celular</h3>
+        <p class="section-meta">Gera um pacote completo <code>v3.1</code> com disciplinas, estudos, tarefas, glossário e tombstones.</p>
+        <button type="button" id="btn-sync-exportar-pacote" class="btn-primary">
+          Baixar Pacote .prancheta-sync.json (v3.1)
+        </button>
+      </div>
+      <div class="sync-offline-block">
+        <h3 class="card-title">2. Mesclar Pacote Vindo do Celular (ou Backup v3.0/v3.1)</h3>
+        <label class="field" for="input-sync-importar">
+          <span class="field-label">Selecionar arquivo <code>.prancheta-sync.json</code> ou <code>.json</code></span>
+          <input type="file" id="input-sync-importar" accept=".json,application/json" />
+        </label>
+        <div class="confirm-modal-actions">
+          <button type="button" id="btn-sync-importar-pacote" class="btn-primary">
+            Mesclar por Delta-Merge &amp; Rodar OCR da Fila
+          </button>
+        </div>
+      </div>
+      <div id="sync-resultado-box" class="sync-resultado-box hidden" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- MODAL JORNADA: VIRADA GUIADA DE SEMESTRE (IMP-019) -->
+  <div id="modal-virada-semestre" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="virada-semestre-title">
+    <div class="confirm-modal-card prisma-guide-modal virada-semestre-modal">
+      <div class="floating-popover-head">
+        <div>
+          <span class="prisma-badge badge-prisma-elab">Jornada P0–P10 · Transição Aditiva</span>
+          <h2 id="virada-semestre-title" class="confirm-modal-title">Virada Guiada de Semestre</h2>
+        </div>
+        <button type="button" id="btn-fechar-virada-semestre" class="btn-ghost-sm" aria-label="Fechar Virada de Semestre">
+          Fechar
+        </button>
+      </div>
+      <p id="virada-etapa-atual-info" class="section-meta">
+        Avance para o próximo período preservando 100% dos seus estudos, lousas, horas registradas e maturidade PRISMA.
+      </p>
+      <label class="field" for="virada-proximo-periodo">
+        <span class="field-label">Próxima etapa / semestre de destino</span>
+        <select id="virada-proximo-periodo">
+          <option value="P0">Vestibular (P0)</option>
+          <option value="P1">1º Semestre (P1)</option>
+          <option value="P2">2º Semestre (P2)</option>
+          <option value="P3">3º Semestre (P3)</option>
+          <option value="P4">4º Semestre (P4)</option>
+          <option value="P5">5º Semestre (P5)</option>
+          <option value="P6" selected>6º Semestre (P6)</option>
+          <option value="P7">7º Semestre (P7)</option>
+          <option value="P8">8º Semestre (P8)</option>
+          <option value="P9">9º Semestre (P9)</option>
+          <option value="P10">10º Semestre (P10)</option>
+        </select>
+      </label>
+      <div class="ponte-humana-opcoes-grid">
+        <label class="ponte-humana-check-row" for="chk-virada-concluir-atuais">
+          <input type="checkbox" id="chk-virada-concluir-atuais" checked />
+          <span>Marcar as disciplinas atualmente em curso como Concluídas</span>
+        </label>
+        <label class="ponte-humana-check-row" for="chk-virada-confirmar">
+          <input type="checkbox" id="chk-virada-confirmar" />
+          <span>Confirmo a virada de semestre e a ativação das matérias DCN da nova etapa</span>
+        </label>
+      </div>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-executar-virada-semestre" class="btn-primary">
+          Confirmar Virada de Semestre
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL JORNADA: RAIO-X DO GRAFO DE PRÉ-REQUISITOS (IMP-019) -->
+  <div id="modal-raiox-prereq" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="raiox-prereq-title">
+    <div class="confirm-modal-card prisma-guide-modal raiox-prereq-modal">
+      <div class="floating-popover-head">
+        <div>
+          <span class="prisma-badge badge-prisma-fet">Matriz DCN MEC · Dependências P0–P10</span>
+          <h2 id="raiox-prereq-title" class="confirm-modal-title">Raio-X de Pré-Requisitos da Grade</h2>
+        </div>
+        <button type="button" id="btn-fechar-raiox-prereq" class="btn-ghost-sm" aria-label="Fechar Raio-X de Pré-Requisitos">
+          Fechar
+        </button>
+      </div>
+      <p id="raiox-prereq-resumo" class="section-meta">Carregando grafo de dependências...</p>
+      <div id="raiox-prereq-alertas" class="raiox-prereq-alertas" aria-live="polite"></div>
+      <div id="raiox-prereq-grade" class="raiox-prereq-grade"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX: INSPEÇÃO & ZOOM DE LOUSA (100%–300% · IMP-018d) -->
+  <div id="modal-lightbox-lousa" class="confirm-modal-backdrop lightbox-lousa-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-lousa-title">
+    <div class="confirm-modal-card lightbox-lousa-card">
+      <div class="lightbox-lousa-header">
+        <div class="lightbox-lousa-title-wrap">
+          <span id="lightbox-lousa-meta" class="prisma-badge badge-prisma-input">Inspeção de Lousa</span>
+          <h2 id="lightbox-lousa-title" class="confirm-modal-title">Lousa</h2>
+        </div>
+        <button type="button" id="btn-lightbox-fechar" class="btn-subtle popover-close-btn" aria-label="Fechar inspeção da lousa" title="Fechar (Esc)">
+          ×
+        </button>
+      </div>
+
+      <div id="lightbox-lousa-stage" class="lightbox-lousa-stage">
+        <img id="lightbox-lousa-img" src="" alt="Foto ampliada da lousa para inspeção" />
+      </div>
+
+      <div class="lightbox-lousa-toolbar">
+        <div class="lightbox-nav-group">
+          <button type="button" id="btn-lightbox-prev" class="btn-subtle lightbox-ctrl-btn" aria-label="Lousa anterior" title="Lousa anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" id="btn-lightbox-next" class="btn-subtle lightbox-ctrl-btn" aria-label="Próxima lousa" title="Próxima lousa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-zoom-group" role="group" aria-label="Controles de zoom da lousa">
+          <button type="button" id="btn-lightbox-zoom-out" class="btn-subtle lightbox-ctrl-btn" aria-label="Reduzir zoom">−</button>
+          <button type="button" id="btn-lightbox-zoom-reset" class="btn-subtle lightbox-ctrl-btn" aria-label="Restaurar zoom para 100%">100%</button>
+          <button type="button" id="btn-lightbox-zoom-in" class="btn-subtle lightbox-ctrl-btn" aria-label="Aumentar zoom">+</button>
+        </div>
+
+        <div class="lightbox-action-group">
+          <button type="button" id="btn-lightbox-abrir-estudo" class="btn-primary lightbox-ctrl-btn">Abrir Estudo</button>
+          <button type="button" id="btn-lightbox-excluir" class="btn-subtle btn-danger-subtle lightbox-ctrl-btn">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE TRANSIÇÃO SOCRÁTICA DO TIMER (TEORIA -> CÁLCULO) -->
+  <div id="modal-timer-transicao" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="timer-transicao-title">
+    <div class="confirm-modal-card prisma-guide-modal">
+      <span class="prisma-badge badge-prisma-elab">Timer Socrático · Transição de Etapa</span>
+      <h2 id="timer-transicao-title" class="confirm-modal-title">Bloco de Teoria concluído!</h2>
+      <p id="timer-transicao-desc" class="confirm-modal-warning">
+        Antes de iniciar o Cálculo: em 1 frase, qual é o princípio físico central que você vai aplicar sem olhar o gabarito?
+      </p>
+      <textarea id="timer-transicao-input" rows="2" placeholder="Ex.: Vou verificar se a tensão efetiva cai com a subida do lençol freático..."></textarea>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-timer-trans-cancelar" class="btn-subtle">Depois</button>
+        <button type="button" id="btn-timer-trans-confirmar" class="btn-primary">Registrar minutos &amp; Iniciar Cálculo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE MATÉRIA OU TAREFA -->
+  <div id="modal-editar-entidade" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editar-entidade-title">
+    <div class="confirm-modal-card prisma-guide-modal">
+      <span class="prisma-badge">Editar Registro</span>
+      <h2 id="editar-entidade-title" class="confirm-modal-title">Editar</h2>
+      <form id="form-editar-entidade" class="clean-form">
+        <div id="editar-entidade-campos"></div>
+        <div class="confirm-modal-actions">
+          <button type="button" id="btn-editar-cancelar" class="btn-subtle">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE FECHAMENTO SOCRÁTICO DE TAREFA (DEBRIEF) -->
+  <div id="modal-debrief-tarefa" class="confirm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="debrief-tarefa-title">
+    <div class="confirm-modal-card prisma-guide-modal">
+      <span class="prisma-badge badge-prisma-output">PRISMA · Debrief de Entrega</span>
+      <h2 id="debrief-tarefa-title" class="confirm-modal-title">Tarefa concluída e horas creditadas!</h2>
+      <p id="debrief-tarefa-alvo" class="confirm-modal-warning"></p>
+      <label class="field">
+        <span class="field-label">Qual etapa fluiu melhor nesta entrega?</span>
+        <select id="debrief-fase-select">
+          <option value="input">1. Leitura &amp; Dados (SI e contorno)</option>
+          <option value="elaboracao" selected>2. Modelagem Física (fenômeno e equações)</option>
+          <option value="saida">3. Verificação &amp; Decisão (cálculo e memorial)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Regra geral ou aprendizado para levar à prova <span class="optional-tag">(opcional)</span></span>
+        <textarea id="debrief-reflexao-input" rows="2" placeholder="Ex.: Sempre checar x/d <= 0,45 antes de detalhar a armadura..."></textarea>
+      </label>
+      <div class="confirm-modal-actions">
+        <button type="button" id="btn-debrief-pular" class="btn-subtle">Pular</button>
+        <button type="button" id="btn-debrief-salvar" class="btn-primary">Registrar no Perfil PRISMA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SISTEMA: PERFIL DO ESTUDANTE & SUGESTÕES DE MELHORIA (IMP-015 rev. 02) -->
+  <div
+    id="modal-perfil-sugestoes"
+    class="confirm-modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="perfil-sugestoes-title"
+  >
+    <div class="confirm-modal-card prisma-guide-modal perfil-sugestoes-modal">
+      <div class="floating-popover-head">
+        <div>
+          <span class="prisma-badge badge-prisma-input">Local &amp; Privado · SQLite</span>
+          <h2 id="perfil-sugestoes-title" class="confirm-modal-title">Perfil do Aluno &amp; Sugestões de Melhoria</h2>
+        </div>
+        <button type="button" id="btn-fechar-perfil-sugestoes" class="btn-ghost-sm" aria-label="Fechar modal de perfil e sugestões">
+          Fechar
+        </button>
+      </div>
+
+      <details id="perfil-carta-editorial" class="editorial-origin-disclosure">
+        <summary class="editorial-origin-summary">
+          <svg class="editorial-origin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span class="editorial-origin-summary-title">Quem criou o Prancheta Civil — e por que ele existe</span>
+        </summary>
+        <div class="editorial-origin-disclosure-body">
+          <p class="editorial-origin-text">
+            Fruto de uma trajetória dedicada ao ensino mediado e à autonomia cognitiva, o Prancheta Civil foi criado originalmente para apoiar meu irmão, estudante de Engenharia Civil, a transformar apostilas densas e fotos de lousa em modelagem física própria, sem respostas prontas que atrofiem o raciocínio.
+          </p>
+          <p class="editorial-origin-text">
+            Sob o compromisso Modelo B Não-Comercial, o aplicativo permanece 100% gratuito para estudantes, professores e pesquisa acadêmica sem fins lucrativos, vedada qualquer exploração comercial ou por EdTechs.
+          </p>
+          <p class="editorial-origin-signature">— Guy Leite Junior</p>
+        </div>
+      </details>
+
+      <section class="perfil-sugestoes-section" aria-label="Perfil do estudante">
+        <h3 class="card-title">1. Seu Perfil de Estudo</h3>
+        <p class="section-meta">
+          Salvo localmente após login para contextualizar sua etapa e pré-preencher sugestões (incluído no Backup v3.0, zero envio externo).
+        </p>
+        <form id="form-perfil-aluno" class="clean-form">
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Nome <span class="optional-tag">(opcional)</span></span>
+              <input type="text" id="perfil-nome-aluno" maxlength="120" placeholder="Seu nome ou apelido" />
+            </label>
+            <label class="field">
+              <span class="field-label">E-mail <span class="optional-tag">(opcional)</span></span>
+              <input type="email" id="perfil-email-aluno" maxlength="120" placeholder="Seu endereço de e-mail acadêmico" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Faculdade / Instituição <span class="optional-tag">(MEC/INEP ou livre)</span></span>
+              <input
+                type="text"
+                id="perfil-instituicao-aluno"
+                list="datalist-ies-brasil"
+                maxlength="140"
+                autocomplete="off"
+                placeholder="Ex.: USP, UFRJ, PUC ou cursinho preparatório"
+              />
+              <datalist id="datalist-ies-brasil"></datalist>
+            </label>
+            <label class="field">
+              <span class="field-label">Unidade / Campus <span class="optional-tag">(cidade ou polo)</span></span>
+              <input
+                type="text"
+                id="perfil-unidade-aluno"
+                list="datalist-unidades-ies"
+                maxlength="120"
+                autocomplete="off"
+                placeholder="Ex.: São Carlos (EESC), Cidade Universitária"
+              />
+              <datalist id="datalist-unidades-ies"></datalist>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">RA / Matrícula ou Turma <span class="optional-tag">(opcional · pauta do docente)</span></span>
+              <input
+                type="text"
+                id="perfil-ra-turma-aluno"
+                maxlength="60"
+                placeholder="Ex.: RA 20241058 · Turma B Noturno"
+              />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Objetivo Principal</span>
+              <select id="perfil-objetivo-aluno">
+                <option value="">Selecione seu foco atual...</option>
+                <option value="vestibular">Vestibular / Ingresso (P0)</option>
+                <option value="ciclo_basico">Base Matemática e Física (P1–P4)</option>
+                <option value="calculo_projetos">Cálculo Estrutural, Solos e Hidráulica (P5–P7)</option>
+                <option value="estagio_obra">Estágio, Obra e Normas NBR (P8–P10)</option>
+                <option value="tcc">TCC / Projeto Integrador</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Etapa Ativa</span>
+              <select id="perfil-periodo-ativo">
+                <option value="P0">Vestibular (P0)</option>
+                <option value="P1">1º Semestre (P1)</option>
+                <option value="P2">2º Semestre (P2)</option>
+                <option value="P3">3º Semestre (P3)</option>
+                <option value="P4">4º Semestre (P4)</option>
+                <option value="P5" selected>5º Semestre (P5)</option>
+                <option value="P6">6º Semestre (P6)</option>
+                <option value="P7">7º Semestre (P7)</option>
+                <option value="P8">8º Semestre (P8)</option>
+                <option value="P9">9º Semestre (P9)</option>
+                <option value="P10">10º Semestre (P10)</option>
+                <option value="ELETIVA">Optativas / Eletivas</option>
+                <option value="TODOS">Todas as Etapas</option>
+              </select>
+            </label>
+          </div>
+          <label class="confirm-check-row" for="perfil-aceite-lgpd">
+            <input type="checkbox" id="perfil-aceite-lgpd" />
+            <span id="perfil-lgpd-aviso-texto">
+              Transparência LGPD: autorizo o compartilhamento dos meus dados acadêmicos (nome, e-mail, faculdade/unidade e etapa) com a coordenação do projeto na instância web hospedada.
+            </span>
+          </label>
+          <div class="perfil-save-btn-wrap">
+            <button type="submit" id="btn-salvar-perfil-aluno" class="btn-subtle btn-block">Salvar Perfil</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="perfil-sugestoes-section" aria-label="Registrar sugestão de melhoria">
+        <h3 class="card-title">2. Registrar Sugestão, Ideia ou Ajuste</h3>
+        <p class="section-meta">
+          Conte o que ajudaria seus estudos, provas ou leitura de lousas. O diagnóstico técnico da tela entra automaticamente sem você digitar.
+        </p>
+        <form id="form-sugestao-melhoria" class="clean-form">
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Categoria</span>
+              <select id="sugestao-categoria">
+                <option value="ideia_funcionalidade" selected>Ideia de Funcionalidade</option>
+                <option value="conteudo_materia_nbr">Conteúdo de Matéria / Norma NBR</option>
+                <option value="usabilidade_tela">Usabilidade / Layout da Tela</option>
+                <option value="erro_bug_ocr">Erro / Leitura OCR</option>
+                <option value="elogio">Ponto Positivo / Elogio</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Impacto na Rotina</span>
+              <select id="sugestao-impacto">
+                <option value="detalhe">Detalhe de polimento</option>
+                <option value="semanal" selected>Ajuda toda semana nos estudos</option>
+                <option value="essencial_provas">Essencial para provas e projetos</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Área do Aplicativo</span>
+              <select id="sugestao-area-app">
+                <option value="Hoje / Dashboard">Hoje / Dashboard</option>
+                <option value="Estúdio &amp; Lousas (PRISMA)" selected>Estúdio &amp; Lousas (PRISMA)</option>
+                <option value="Biblioteca de Estudos">Biblioteca de Estudos</option>
+                <option value="Matérias &amp; Jornada P0–P10">Matérias &amp; Jornada P0–P10</option>
+                <option value="Cronograma &amp; Timer">Cronograma &amp; Timer</option>
+                <option value="Modo Férias">Modo Férias</option>
+                <option value="Tutor PRISMA">Tutor PRISMA</option>
+                <option value="Manual &amp; Glossário">Manual &amp; Glossário</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Matéria Relacionada <span class="optional-tag">(opcional)</span></span>
+              <select id="sugestao-disciplina-nome">
+                <option value="">Geral / Todas as matérias</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Relato ou Sugestão (10 a 2000 caracteres)</span>
+            <textarea
+              id="sugestao-relato"
+              rows="4"
+              minlength="10"
+              maxlength="2000"
+              placeholder="Ex.: Seria ótimo incluir uma ficha rápida de dimensionamento de sapatas isoladas pela NBR 6122 no 7º semestre..."
+              required
+            ></textarea>
+          </label>
+
+          <label class="confirm-check-row" for="sugestao-aceita-retorno">
+            <input type="checkbox" id="sugestao-aceita-retorno" />
+            <span>Autorizo o envio desta sugestão por e-mail à coordenação (quando configurado) e eventual contato de retorno (opt-in LGPD, Art. 7º, I).</span>
+          </label>
+
+          <div id="sugestao-telemetria-preview" class="sugestao-telemetria-pill" aria-live="polite">
+            Diagnóstico automático local pronto.
+          </div>
+
+          <button type="submit" id="btn-registrar-sugestao" class="btn-primary btn-block">
+            Salvar Sugestão &amp; Gerar Resumo Formatado
+          </button>
+        </form>
+
+        <div id="sugestao-resultado-box" class="sugestao-resultado-box hidden">
+          <span class="note-eyebrow">Sugestão gravada no SQLite · Pronta para compartilhar</span>
+          <textarea id="sugestao-texto-formatado" rows="7" class="ponte-humana-textarea" readonly></textarea>
+          <div class="confirm-modal-actions">
+            <button type="button" id="btn-copiar-sugestao-formatada" class="btn-primary">
+              Copiar Sugestão Formatada
+            </button>
+            <a id="link-mailto-sugestao" href="#" class="btn-subtle hidden">
+              Enviar por E-mail
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="perfil-sugestoes-section" aria-label="Histórico local de sugestões">
+        <h3 class="card-title">3. Histórico Local de Sugestões</h3>
+        <div id="lista-historico-sugestoes" class="historico-sugestoes-list"></div>
+      </section>
+
+      <footer class="perfil-sugestoes-section">
+        <span class="note-eyebrow">Licença Modelo B · Uso Acadêmico e Estudantil Sem Fins Lucrativos</span>
+        <p id="modal-perfil-license-statement" class="license-statement-box">
+          Uso 100% gratuito por estudantes, professores e pesquisa acadêmica sem fins lucrativos. É expressamente proibido qualquer uso comercial, oferta SaaS, adaptação corporativa ou exploração do código e da Metodologia PRISMA por EdTechs, plataformas comerciais de ensino e empresas sem licença comercial prévia e por escrito do titular.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- POPOVER FLUTUANTE DE APARÊNCIA (6 TEMAS: 3 ESCUROS + 3 CLAROS) -->
+  <div id="theme-popover" class="theme-popover hidden" role="dialog" aria-label="Aparência do aplicativo">
+    <div class="theme-popover-head">
+      <span>Aparência</span>
+      <button type="button" id="btn-fechar-theme-popover" class="btn-ghost-sm popover-close-btn" aria-label="Fechar seletor de aparência">×</button>
+    </div>
+
+    <div class="theme-popover-group">
+      <span class="theme-popover-eyebrow">Escuro (3 opções)</span>
+      <div class="theme-swatch-grid">
+        <button type="button" class="theme-swatch-btn active" data-set-theme="dark-ag" aria-pressed="true">
+          <span class="theme-swatch-preview swatch-dark-ag" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">Midnight</span>
+        </button>
+        <button type="button" class="theme-swatch-btn" data-set-theme="dark-graphite" aria-pressed="false">
+          <span class="theme-swatch-preview swatch-dark-graphite" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">Graphite</span>
+        </button>
+        <button type="button" class="theme-swatch-btn" data-set-theme="dark-oled" aria-pressed="false">
+          <span class="theme-swatch-preview swatch-dark-oled" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">OLED</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-popover-group">
+      <span class="theme-popover-eyebrow">Claro (3 opções)</span>
+      <div class="theme-swatch-grid">
+        <button type="button" class="theme-swatch-btn" data-set-theme="light-cupertino" aria-pressed="false">
+          <span class="theme-swatch-preview swatch-light-cupertino" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">Claro Clássico</span>
+        </button>
+        <button type="button" class="theme-swatch-btn" data-set-theme="light-blueprint" aria-pressed="false">
+          <span class="theme-swatch-preview swatch-light-blueprint" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">Blueprint</span>
+        </button>
+        <button type="button" class="theme-swatch-btn" data-set-theme="light-ivory" aria-pressed="false">
+          <span class="theme-swatch-preview swatch-light-ivory" aria-hidden="true">
+            <span class="theme-swatch-card"></span>
+            <span class="theme-swatch-dot"></span>
+          </span>
+          <span class="theme-swatch-label">Papel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
