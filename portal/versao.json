@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "build": "98973ff",
+  "build": "723a94b",
   "notes": "Prancheta Civil 3.0 (Metodologia PRISMA) — Pacote Juridico Modelo B, Instaladores Windows/macOS/Linux, Manual PDF A4, Sync Offline v3.1 e Caderno Movel PWA.",
-  "download_url": ""
+  "download_url": "https://github.com/betacam2/prancheta-civil/releases/latest"
 }

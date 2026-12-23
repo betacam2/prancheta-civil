@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <input id="portal-theme-toggle" class="portal-theme-toggle" type="checkbox" aria-label="Alternar tema claro ou escuro" />
+  <div class="portal-shell">
   <header class="portal-topbar">
     <div class="portal-topbar-inner">
       <div class="portal-brand">
@@ -27,9 +29,14 @@
       </div>
 
       <nav class="portal-nav" aria-label="Atalhos principais">
+        <a class="portal-btn portal-btn-ghost" href="#galeria-telas">Telas</a>
         <a class="portal-btn portal-btn-ghost" href="#instaladores">Instaladores</a>
         <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">Manual PDF</a>
         <a class="portal-btn portal-btn-subtle" href="./mobile/">Caderno Móvel PWA</a>
+        <label class="portal-btn portal-btn-ghost portal-theme-label" for="portal-theme-toggle">
+          <span class="portal-theme-to-light">Modo Claro</span>
+          <span class="portal-theme-to-dark">Modo Escuro</span>
+        </label>
       </nav>
     </div>
   </header>
@@ -81,6 +88,45 @@
       </div>
     </section>
 
+    <section id="galeria-telas" class="portal-section" aria-labelledby="sec-galeria-title">
+      <div class="portal-section-head">
+        <span class="portal-eyebrow">Capturas Reais em Alta Resolução</span>
+        <h2 id="sec-galeria-title">Veja o Prancheta Civil por dentro</h2>
+        <p class="portal-section-desc">
+          Telas reais do aplicativo rodando localmente (dados de demonstração, zero informações pessoais) no computador e no celular offline.
+        </p>
+      </div>
+
+      <div class="portal-gallery-grid">
+        <figure class="portal-shot-card portal-shot-wide">
+          <a href="./assets/print-01-desktop-materias.png" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/print-01-desktop-materias.png" alt="Tela inicial Hoje e Mapa de Resolução PRISMA no desktop" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>Hoje &amp; Mapa de Resolução PRISMA (Desktop)</strong> — Visão clara das pendências, horas estudadas e progresso nas 13 operações cognitivas.
+          </figcaption>
+        </figure>
+
+        <figure class="portal-shot-card portal-shot-wide">
+          <a href="./assets/print-02-desktop-prisma.png" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/print-02-desktop-prisma.png" alt="Grade curricular P0 ao 10º semestre de Engenharia Civil no desktop" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>Jornada P0 ao 10º Semestre (DCNs MEC)</strong> — Escolha do período, pré-requisitos e acompanhamento por matéria de Engenharia Civil.
+          </figcaption>
+        </figure>
+
+        <figure class="portal-shot-card portal-shot-mobile">
+          <a href="./assets/print-03-mobile-pwa.png" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/print-03-mobile-pwa.png" alt="Caderno Móvel offline PWA no celular com timer socrático e sincronização" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>Caderno Móvel Offline (PWA)</strong> — Timer socrático, fila de lousas e sincronização <code>.prancheta-sync.json</code> sem nuvem.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section id="instaladores" class="portal-section" aria-labelledby="sec-downloads-title">
       <div class="portal-section-head">
         <span class="portal-eyebrow">Distribuição Multiplataforma Standalone</span>
@@ -106,7 +152,7 @@
             Extraia o <code>.zip</code> e dê duplo clique em <code>iniciar_windows.bat</code> (porta local <code>127.0.0.1:8765</code>).
           </p>
           <div class="portal-card-actions">
-            <a class="portal-btn portal-btn-primary" href="https://github.com" rel="noopener noreferrer">
+            <a class="portal-btn portal-btn-primary" href="https://github.com/betacam2/prancheta-civil/releases/latest/download/prancheta-civil-v3.0.0-windows.zip" rel="noopener noreferrer">
               Baixar Pacote Windows (.zip no GitHub)
             </a>
             <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">Guia SmartScreen (PDF)</a>
@@ -126,7 +172,7 @@
             e abre o Estúdio PRISMA em <code>http://127.0.0.1:8765</code>.
           </p>
           <div class="portal-card-actions">
-            <a class="portal-btn portal-btn-primary" href="https://github.com" rel="noopener noreferrer">
+            <a class="portal-btn portal-btn-primary" href="https://github.com/betacam2/prancheta-civil/releases/latest/download/prancheta-civil-v3.0.0-macos-linux.zip" rel="noopener noreferrer">
               Baixar Pacote macOS (.zip no GitHub)
             </a>
             <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">Guia Gatekeeper (PDF)</a>
@@ -146,7 +192,7 @@
             e confinamento estrito em <code>127.0.0.1:8765</code> sem abrir portas na rede local.
           </p>
           <div class="portal-card-actions">
-            <a class="portal-btn portal-btn-primary" href="https://github.com" rel="noopener noreferrer">
+            <a class="portal-btn portal-btn-primary" href="https://github.com/betacam2/prancheta-civil/releases/latest/download/prancheta-civil-v3.0.0-macos-linux.zip" rel="noopener noreferrer">
               Baixar Pacote Linux (.zip no GitHub)
             </a>
             <a class="portal-btn portal-btn-ghost" href="./versao.json">Manifesto de Versão</a>
@@ -228,15 +274,16 @@
             Required Notice: Copyright (c) 2026 Guy Leite Junior — Prancheta Civil 3.0 (Metodologia PRISMA). Uso estritamente não-comercial (PolyForm-Noncommercial-1.0.0 / CC-BY-NC-ND-4.0).
           </p>
           <div class="portal-card-actions">
-            <a class="portal-btn portal-btn-subtle" href="https://github.com" rel="noopener noreferrer">
+            <a class="portal-btn portal-btn-subtle" href="https://github.com/betacam2/prancheta-civil" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
               </svg>
               <span>Repositório GitHub Oficial (Código Público Modelo B)</span>
             </a>
-            <a class="portal-btn portal-btn-ghost" href="../LICENSE">LICENSE</a>
-            <a class="portal-btn portal-btn-ghost" href="../PRIVACY.md">PRIVACY.md</a>
-            <a class="portal-btn portal-btn-ghost" href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
+            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/discussions" rel="noopener noreferrer">Discussions (Dúvidas)</a>
+            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>
+            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/PRIVACY.md" rel="noopener noreferrer">PRIVACY.md</a>
+            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
           </div>
         </article>
       </div>
@@ -251,12 +298,13 @@
       <div class="portal-footer-links">
         <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">MANUAL_INSTALACAO.pdf</a>
         <a class="portal-btn portal-btn-ghost" href="./mobile/">Caderno Móvel Offline</a>
-        <a class="portal-btn portal-btn-ghost" href="../LICENSE">LICENSE</a>
-        <a class="portal-btn portal-btn-ghost" href="../PRIVACY.md">PRIVACY.md</a>
-        <a class="portal-btn portal-btn-ghost" href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
+        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>
+        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/PRIVACY.md" rel="noopener noreferrer">PRIVACY.md</a>
+        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
         <a class="portal-btn portal-btn-ghost" href="./versao.json">versao.json</a>
       </div>
     </div>
   </footer>
+  </div>
 </body>
 </html>
