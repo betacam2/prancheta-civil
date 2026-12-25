@@ -15,14 +15,10 @@ Fundamentos (ciência cognitiva aberta e domínio público):
 
 from __future__ import annotations
 
+import ast
 import re
 import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
-
-try:
-    import sympy as _sympy
-except Exception:  # pragma: no cover - fallback defensivo
-    _sympy = None
 
 
 # ==============================================================================
@@ -243,11 +239,43 @@ DOMINIOS_TRANSFERENCIA_ENGENHARIA: List[Tuple[str, Tuple[str, ...]]] = [
 ]
 
 
+def _extrair_variaveis_ast_expressao(expr_ascii: str) -> List[str]:
+    """
+    Extrai nomes de variáveis algébricas via `ast.parse(..., mode='eval')` sem calcular a expressão:
+    - Imune a explosão de CPU/memória em potências encadeadas (ex.: `9^9^9^9`); zero `eval` e zero `sympify`.
+    - Exclui nomes de funções chamadas (`sin(theta)` -> `theta`) e bases de atributos chamados.
+    - Trata `E` e `I` como variáveis de engenharia (módulo de elasticidade e momento de inércia).
+    - Retorna até 6 variáveis únicas em ordem alfabética, ou `[]` se a sintaxe for inválida.
+    """
+    try:
+        arvore = ast.parse(expr_ascii, mode="eval")
+    except (SyntaxError, ValueError, TypeError, RecursionError, MemoryError):
+        return []
+
+    ids_chamados = set()
+    for no in ast.walk(arvore):
+        if isinstance(no, ast.Call):
+            alvo = no.func
+            while isinstance(alvo, ast.Attribute):
+                alvo = alvo.value
+            if isinstance(alvo, ast.Name):
+                ids_chamados.add(id(alvo))
+
+    nomes = {
+        no.id
+        for no in ast.walk(arvore)
+        if isinstance(no, ast.Name)
+        and id(no) not in ids_chamados
+        and no.id not in {"True", "False", "None"}
+    }
+    return sorted(nomes)[:6]
+
+
 def extrair_variaveis_e_equacoes(texto: str) -> Dict[str, Any]:
     """
-    Extrator Socrático Estrutural Dinâmico (FURO-16):
+    Extrator Socrático Estrutural Dinâmico (FURO-16 / RN-047):
     Analisa equações, expoentes, denominadores, unidades SI e normas em qualquer texto inédito.
-    Usa `sympy` quando uma expressão algébrica simples é parseável.
+    Usa `ast.parse(..., mode='eval')` puro para coletar nomes de variáveis sem avaliar expressões.
     """
     texto_str = str(texto or "")
     unidades = sorted(set(m.group(0).strip() for m in UNIDADES_ENGENHARIA_RE.finditer(texto_str)))[:12]
@@ -279,9 +307,9 @@ def extrair_variaveis_e_equacoes(texto: str) -> Dict[str, Any]:
             if den_limpo and re.search(r"[A-Za-z]", den_limpo):
                 sensibilidades.append(f"denominador ({den_limpo}) inversamente proporcional")
 
-    # Tenta análise simbólica leve com sympy na primeira equação puramente algébrica
-    sympy_vars: List[str] = []
-    if _sympy is not None and equacoes:
+    # Extração sintática segura via ast.parse sem calcular a expressão (RN-047)
+    variaveis_ast: List[str] = []
+    if equacoes:
         for eq in equacoes[:2]:
             lado_dir = eq.split("=", 1)[1].strip()
             lado_ascii = (
@@ -292,21 +320,17 @@ def extrair_variaveis_e_equacoes(texto: str) -> Dict[str, Any]:
                 .replace("·", "*")
                 .replace("×", "*")
             )
-            if re.fullmatch(r"[A-Za-z0-9_+\-*/().\s]+", lado_ascii) and len(lado_ascii) <= 60:
-                try:
-                    expr = _sympy.sympify(lado_ascii)
-                    sympy_vars = sorted(str(s) for s in expr.free_symbols)[:6]
-                    if sympy_vars:
-                        break
-                except Exception:
-                    pass
+            if re.fullmatch(r"[A-Za-z0-9_+\-*/(),.\s]+", lado_ascii) and len(lado_ascii) <= 110:
+                variaveis_ast = _extrair_variaveis_ast_expressao(lado_ascii)
+                if variaveis_ast:
+                    break
 
     return {
         "equacoes": equacoes,
         "unidades": unidades,
         "normas": normas,
         "sensibilidades": list(dict.fromkeys(sensibilidades))[:6],
-        "variaveis_simbolicas": sympy_vars,
+        "variaveis_simbolicas": variaveis_ast,
     }
 
 

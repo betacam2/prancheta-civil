@@ -7538,17 +7538,15 @@ function inicializarShellV3() {
           method: "POST",
           body: JSON.stringify({ pacote: pacoteObj }),
         });
+        const avisoSync = formatarAvisoResultadoSync(resp);
         const resBox = document.getElementById("sync-resultado-box");
         if (resBox) {
-          resBox.textContent =
-            `Delta-Merge v3.1 concluído: ${resp.criados || 0} criado(s) · ` +
-            `${resp.atualizados || 0} atualizado(s) · ${resp.removidos_tombstone || 0} excluído(s) por tombstone · ` +
-            `${resp.lousas_ocr_processadas || 0} foto(s) processada(s) no RapidOCR · ${resp.ignorados || 0} inalterado(s).`;
+          resBox.textContent = avisoSync.textoBox;
           resBox.classList.remove("hidden");
         }
         inp.value = "";
         await carregarEstado({ forcarCompleto: true });
-        mostrarToast("Sincronização bidirecional concluída com sucesso.");
+        mostrarToast(avisoSync.textoToast);
       } catch (e) {
         mostrarToast("Falha na sincronização: " + e.message);
       } finally {
@@ -8112,6 +8110,40 @@ function inicializarShellV3() {
 }
 
 const CHAVE_TERMO_AUTONOMIA_LOCAL = "prancheta_termo_autonomia_v30";
+
+function formatarAvisoResultadoSync(resp) {
+  const r = resp && typeof resp === "object" ? resp : {};
+  const falhas = Array.isArray(r.lousas_com_falha) ? r.lousas_com_falha : [];
+  const qtdFalhas = falhas.length;
+  let resumo =
+    `Delta-Merge v3.1 concluído: ${r.criados || 0} criado(s) · ` +
+    `${r.atualizados || 0} atualizado(s) · ${r.removidos_tombstone || 0} excluído(s) por tombstone · ` +
+    `${r.lousas_ocr_processadas || 0} foto(s) processada(s) no RapidOCR · ${r.ignorados || 0} inalterado(s).`;
+  if (qtdFalhas > 0) {
+    const primeiraMsg =
+      falhas[0] && typeof falhas[0].mensagem === "string" && falhas[0].mensagem.trim()
+        ? ` (${falhas[0].mensagem.trim()})`
+        : "";
+    const fraseFalha =
+      qtdFalhas === 1
+        ? `Atenção: 1 foto falhou ao ser processada e continua na fila do celular para nova tentativa${primeiraMsg}.`
+        : `Atenção: ${qtdFalhas} fotos falharam ao ser processadas e continuam na fila do celular para nova tentativa${primeiraMsg}.`;
+    resumo += ` ${fraseFalha}`;
+    return {
+      textoBox: resumo,
+      textoToast:
+        qtdFalhas === 1
+          ? "Sincronização concluída com aviso: 1 foto falhou (mantida na fila do celular)."
+          : `Sincronização concluída com aviso: ${qtdFalhas} fotos falharam (mantidas na fila do celular).`,
+      qtdFalhas,
+    };
+  }
+  return {
+    textoBox: resumo,
+    textoToast: "Sincronização bidirecional concluída com sucesso.",
+    qtdFalhas: 0,
+  };
+}
 
 function inicializarBannerAutonomiaLocalUI() {
   const banner = document.getElementById("banner-autonomia-local");

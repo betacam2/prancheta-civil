@@ -6103,59 +6103,95 @@ def exportar_pacote_sync_v31() -> Dict[str, Any]:
     }
 
 
+def _mensagem_amigavel_falha_lousa(exc: BaseException) -> str:
+    """Mapeia falhas de processamento de foto para mensagem amigável ao aluno, sem detalhes técnicos."""
+    if isinstance(exc, ValueError):
+        txt = str(exc).lower()
+        if (
+            "pouco texto legível" in txt
+            or "pouco texto legivel" in txt
+            or "nenhum texto legível" in txt
+            or "nenhum texto legivel" in txt
+            or "muito curto" in txt
+        ):
+            return "Não foi possível ler texto suficiente nesta foto da lousa. Ela continua na fila do celular."
+        if "limite de 18 mb" in txt or "acima do limite" in txt or "limite de segurança" in txt:
+            return "A foto excede o tamanho máximo permitido. Ela continua na fila do celular."
+        if "cota de " in txt:
+            return "O espaço local de fotos está cheio. Libere estudos antigos e tente sincronizar novamente."
+        if "não suportado" in txt or "inválido ou corrompido" in txt:
+            return "Formato de imagem inválido ou arquivo corrompido. Verifique a foto na fila do celular."
+    return "Não foi possível processar esta foto agora. Ela foi mantida na fila do celular para nova tentativa."
+
+
 def _processar_lousa_outbox_padrao(item_lousa: Dict[str, Any], img_bytes: bytes) -> Dict[str, Any]:
     """Processador padrão via RapidOCR local + Motor PRISMA para fotos vindas do `outbox_lousas` móvel."""
     from .agente_estudo import processar_material_antipdf
     from .leitor_arquivos import inferir_titulo_automatico_material
-    from .ocr_lousa import salvar_e_processar_foto_lousa
+    from .ocr_lousa import obter_diretorio_lousas, salvar_e_processar_foto_lousa
 
+    item_lousa["_usa_rastreador_arquivo_exato"] = True
+    item_lousa["_arquivo_criado_lousa"] = ""
     nome_orig = str(item_lousa.get("nome_arquivo") or "lousa_celular.jpg").strip()
     ocr_res = salvar_e_processar_foto_lousa(
         nome_original=nome_orig,
         conteudo_bytes=img_bytes,
         motor_preferido="rapidocr",
     )
-    texto_ocr = ocr_res["texto"]
-    disc_id_local = item_lousa.get("_disciplina_id_local")
-    disc_nome_alvo = str(item_lousa.get("disciplina_nome") or "Engenharia Civil").strip()
-    if disc_id_local:
-        d_obj = obter_disciplina_por_id(int(disc_id_local))
-        if d_obj:
-            disc_nome_alvo = str(d_obj.get("nome") or disc_nome_alvo)
-    titulo_raw = str(item_lousa.get("titulo") or "").strip()
-    titulo_final = titulo_raw or inferir_titulo_automatico_material(
-        texto_ocr,
-        nome_arquivo=nome_orig,
-        disciplina_nome=disc_nome_alvo,
-    )
-    estudo_proc = processar_material_antipdf(
-        texto=texto_ocr,
-        disciplina_nome=disc_nome_alvo,
-        titulo=titulo_final,
-        pins_ocr=ocr_res.get("pins") or [],
-        periodo_codigo=obter_periodo_ativo(),
-    )
-    ocr_meta = {
-        "confianca_media": ocr_res.get("confianca_media", 0.0),
-        "total_linhas": ocr_res.get("total_linhas", 0),
-        "total_quadros": ocr_res.get("total_quadros", 1),
-        "motor": ocr_res.get("motor", "RapidOCR"),
-        "pins": ocr_res.get("pins") or [],
-        "origem_sync_mobile": True,
-    }
-    return salvar_resumo_antipdf(
-        disciplina_id=int(disc_id_local) if disc_id_local else None,
-        titulo=titulo_final,
-        origem_arquivo=nome_orig,
-        texto_original=texto_ocr,
-        resultado_estudo=estudo_proc,
-        tipo_fonte="lousa",
-        url_imagem=ocr_res.get("url_imagem", ""),
-        ocr_meta=ocr_meta,
-        flag_prova=1 if item_lousa.get("flag_prova") else 0,
-        sync_uuid_override=str(item_lousa.get("sync_uuid") or "").strip() or None,
-        anotacoes_iniciais=str(item_lousa.get("anotacoes_aluno") or ""),
-    )
+    arq_salvo_nome = Path(str(ocr_res.get("arquivo_salvo") or "")).name
+    if arq_salvo_nome:
+        item_lousa["_arquivo_criado_lousa"] = arq_salvo_nome
+    caminho_criado = (obter_diretorio_lousas() / arq_salvo_nome) if arq_salvo_nome else None
+    try:
+        texto_ocr = ocr_res["texto"]
+        disc_id_local = item_lousa.get("_disciplina_id_local")
+        disc_nome_alvo = str(item_lousa.get("disciplina_nome") or "Engenharia Civil").strip()
+        if disc_id_local:
+            d_obj = obter_disciplina_por_id(int(disc_id_local))
+            if d_obj:
+                disc_nome_alvo = str(d_obj.get("nome") or disc_nome_alvo)
+        titulo_raw = str(item_lousa.get("titulo") or "").strip()
+        titulo_final = titulo_raw or inferir_titulo_automatico_material(
+            texto_ocr,
+            arquivo_nome=nome_orig,
+            tipo_fonte="lousa",
+            disciplina_nome=disc_nome_alvo,
+        )
+        estudo_proc = processar_material_antipdf(
+            texto=texto_ocr,
+            disciplina_nome=disc_nome_alvo,
+            titulo=titulo_final,
+            pins_ocr=ocr_res.get("pins") or [],
+            periodo_codigo=obter_periodo_ativo(),
+        )
+        ocr_meta = {
+            "confianca_media": ocr_res.get("confianca_media", 0.0),
+            "total_linhas": ocr_res.get("total_linhas", 0),
+            "total_quadros": ocr_res.get("total_quadros", 1),
+            "motor": ocr_res.get("motor", "RapidOCR"),
+            "pins": ocr_res.get("pins") or [],
+            "origem_sync_mobile": True,
+        }
+        return salvar_resumo_antipdf(
+            disciplina_id=int(disc_id_local) if disc_id_local else None,
+            titulo=titulo_final,
+            origem_arquivo=nome_orig,
+            texto_original=texto_ocr,
+            resultado_estudo=estudo_proc,
+            tipo_fonte="lousa",
+            url_imagem=ocr_res.get("url_imagem", ""),
+            ocr_meta=ocr_meta,
+            flag_prova=1 if item_lousa.get("flag_prova") else 0,
+            sync_uuid_override=str(item_lousa.get("sync_uuid") or "").strip() or None,
+            anotacoes_iniciais=str(item_lousa.get("anotacoes_aluno") or ""),
+        )
+    except Exception:
+        if caminho_criado is not None and caminho_criado.is_file():
+            try:
+                caminho_criado.unlink(missing_ok=True)
+            except OSError:
+                pass
+        raise
 
 
 def mesclar_pacote_sincronizacao_v31(
@@ -6212,6 +6248,7 @@ def mesclar_pacote_sincronizacao_v31(
     ignorados = 0
     removidos_tombstone = 0
     lousas_ocr_processadas = 0
+    lousas_com_falha: List[Dict[str, str]] = []
 
     conn = obter_conexao()
     mapa_disc_uuid_id: Dict[str, int] = {}
@@ -6826,8 +6863,45 @@ def mesclar_pacote_sincronizacao_v31(
         elif item_l.get("disciplina_nome") and str(item_l["disciplina_nome"]).strip().lower() in mapa_disc_nome_id:
             did_l = mapa_disc_nome_id[str(item_l["disciplina_nome"]).strip().lower()]
 
-        item_enriquecido = {**item_l, "sync_uuid": su_l, "_disciplina_id_local": did_l}
-        proc_fn(item_enriquecido, img_bytes)
+        item_enriquecido = {
+            **{k: v for k, v in item_l.items() if not str(k).startswith("_")},
+            "sync_uuid": su_l,
+            "_disciplina_id_local": did_l,
+            "_usa_rastreador_arquivo_exato": False,
+            "_arquivo_criado_lousa": "",
+        }
+        lousas_dir = obter_diretorio_dados() / "lousas"
+        arqs_antes = (
+            {p.resolve() for p in lousas_dir.iterdir() if p.is_file()}
+            if lousas_dir.is_dir()
+            else set()
+        )
+        try:
+            proc_fn(item_enriquecido, img_bytes)
+        except Exception as exc_foto:
+            if item_enriquecido.get("_usa_rastreador_arquivo_exato"):
+                arq_exato = Path(str(item_enriquecido.get("_arquivo_criado_lousa") or "")).name
+                if arq_exato:
+                    alvo_exato = lousas_dir / arq_exato
+                    if alvo_exato.is_file() and alvo_exato.resolve() not in arqs_antes:
+                        try:
+                            alvo_exato.unlink(missing_ok=True)
+                        except OSError:
+                            pass
+            elif lousas_dir.is_dir():
+                for p_novo in list(lousas_dir.iterdir()):
+                    if p_novo.is_file() and p_novo.resolve() not in arqs_antes:
+                        try:
+                            p_novo.unlink(missing_ok=True)
+                        except OSError:
+                            pass
+            lousas_com_falha.append(
+                {
+                    "sync_uuid": su_l,
+                    "mensagem": _mensagem_amigavel_falha_lousa(exc_foto),
+                }
+            )
+            continue
         uuids_resumos_existentes.add(su_l)
         lousas_ocr_processadas += 1
         criados += 1
@@ -6840,5 +6914,6 @@ def mesclar_pacote_sincronizacao_v31(
         "ignorados": ignorados,
         "removidos_tombstone": removidos_tombstone,
         "lousas_ocr_processadas": lousas_ocr_processadas,
+        "lousas_com_falha": lousas_com_falha,
         "pacote_atualizado": exportar_pacote_sync_v31(),
     }

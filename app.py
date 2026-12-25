@@ -1654,53 +1654,68 @@ class MaestroRequisicoesHandler(BaseHTTPRequestHandler):
                 pacote_rem = dados.get("pacote") if isinstance(dados.get("pacote"), dict) else dados
 
                 def _processar_lousa_sync(item_lousa: Dict[str, Any], img_bytes: bytes) -> Dict[str, Any]:
+                    item_lousa["_usa_rastreador_arquivo_exato"] = True
+                    item_lousa["_arquivo_criado_lousa"] = ""
                     nome_orig = str(item_lousa.get("nome_arquivo") or "lousa_celular.jpg").strip()
                     ocr_res = salvar_e_processar_foto_lousa(
                         nome_original=nome_orig,
                         conteudo_bytes=img_bytes,
                         motor_preferido="rapidocr",
                     )
-                    texto_ocr = ocr_res["texto"]
-                    disc_id_alvo = item_lousa.get("_disciplina_id_local")
-                    disc_nome_alvo = str(item_lousa.get("disciplina_nome") or "Engenharia Civil").strip()
-                    if disc_id_alvo:
-                        d_obj = obter_disciplina_por_id(int(disc_id_alvo))
-                        if d_obj:
-                            disc_nome_alvo = str(d_obj.get("nome") or disc_nome_alvo)
-                    titulo_raw = str(item_lousa.get("titulo") or "").strip()
-                    titulo_final = titulo_raw or inferir_titulo_automatico_material(
-                        texto_ocr,
-                        nome_arquivo=nome_orig,
-                        disciplina_nome=disc_nome_alvo,
-                    )
-                    estudo_proc = processar_material_antipdf(
-                        texto=texto_ocr,
-                        disciplina_nome=disc_nome_alvo,
-                        titulo=titulo_final,
-                        pins_ocr=ocr_res.get("pins") or [],
-                        periodo_codigo=obter_periodo_ativo(),
-                    )
-                    ocr_meta = {
-                        "confianca_media": ocr_res.get("confianca_media", 0.0),
-                        "total_linhas": ocr_res.get("total_linhas", 0),
-                        "total_quadros": ocr_res.get("total_quadros", 1),
-                        "motor": ocr_res.get("motor", "RapidOCR"),
-                        "pins": ocr_res.get("pins") or [],
-                        "origem_sync_mobile": True,
-                    }
-                    return salvar_resumo_antipdf(
-                        disciplina_id=int(disc_id_alvo) if disc_id_alvo else None,
-                        titulo=titulo_final,
-                        origem_arquivo=nome_orig,
-                        texto_original=texto_ocr,
-                        resultado_estudo=estudo_proc,
-                        tipo_fonte="lousa",
-                        url_imagem=ocr_res.get("url_imagem", ""),
-                        ocr_meta=ocr_meta,
-                        flag_prova=1 if item_lousa.get("flag_prova") else 0,
-                        sync_uuid_override=str(item_lousa.get("sync_uuid") or "").strip() or None,
-                        anotacoes_iniciais=str(item_lousa.get("anotacoes_aluno") or ""),
-                    )
+                    arq_salvo_nome = Path(str(ocr_res.get("arquivo_salvo") or "")).name
+                    if arq_salvo_nome:
+                        item_lousa["_arquivo_criado_lousa"] = arq_salvo_nome
+                    caminho_criado = (obter_diretorio_lousas() / arq_salvo_nome) if arq_salvo_nome else None
+                    try:
+                        texto_ocr = ocr_res["texto"]
+                        disc_id_alvo = item_lousa.get("_disciplina_id_local")
+                        disc_nome_alvo = str(item_lousa.get("disciplina_nome") or "Engenharia Civil").strip()
+                        if disc_id_alvo:
+                            d_obj = obter_disciplina_por_id(int(disc_id_alvo))
+                            if d_obj:
+                                disc_nome_alvo = str(d_obj.get("nome") or disc_nome_alvo)
+                        titulo_raw = str(item_lousa.get("titulo") or "").strip()
+                        titulo_final = titulo_raw or inferir_titulo_automatico_material(
+                            texto_ocr,
+                            arquivo_nome=nome_orig,
+                            tipo_fonte="lousa",
+                            disciplina_nome=disc_nome_alvo,
+                        )
+                        estudo_proc = processar_material_antipdf(
+                            texto=texto_ocr,
+                            disciplina_nome=disc_nome_alvo,
+                            titulo=titulo_final,
+                            pins_ocr=ocr_res.get("pins") or [],
+                            periodo_codigo=obter_periodo_ativo(),
+                        )
+                        ocr_meta = {
+                            "confianca_media": ocr_res.get("confianca_media", 0.0),
+                            "total_linhas": ocr_res.get("total_linhas", 0),
+                            "total_quadros": ocr_res.get("total_quadros", 1),
+                            "motor": ocr_res.get("motor", "RapidOCR"),
+                            "pins": ocr_res.get("pins") or [],
+                            "origem_sync_mobile": True,
+                        }
+                        return salvar_resumo_antipdf(
+                            disciplina_id=int(disc_id_alvo) if disc_id_alvo else None,
+                            titulo=titulo_final,
+                            origem_arquivo=nome_orig,
+                            texto_original=texto_ocr,
+                            resultado_estudo=estudo_proc,
+                            tipo_fonte="lousa",
+                            url_imagem=ocr_res.get("url_imagem", ""),
+                            ocr_meta=ocr_meta,
+                            flag_prova=1 if item_lousa.get("flag_prova") else 0,
+                            sync_uuid_override=str(item_lousa.get("sync_uuid") or "").strip() or None,
+                            anotacoes_iniciais=str(item_lousa.get("anotacoes_aluno") or ""),
+                        )
+                    except Exception:
+                        if caminho_criado is not None and caminho_criado.is_file():
+                            try:
+                                caminho_criado.unlink(missing_ok=True)
+                            except OSError:
+                                pass
+                        raise
 
                 resp_sync = mesclar_pacote_sincronizacao_v31(
                     pacote_rem,
