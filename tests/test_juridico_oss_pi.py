@@ -19,6 +19,7 @@ Valida comportamental e estruturalmente todos os fechamentos do Parecer Jurídic
 
 from __future__ import annotations
 
+import html
 from html.parser import HTMLParser
 import http.client
 import json
@@ -367,8 +368,24 @@ class TestJuridicoOssPi(unittest.TestCase):
             self.assertIn(termo_lgpd, priv)
 
         portal_html = (RAIZ_REPO / "portal" / "index.html").read_text(encoding="utf-8")
-        for doc_link in ("LICENSE", "PRIVACY.md", "THIRD_PARTY_NOTICES.md"):
-            self.assertIn(f'href="../{doc_link}"', portal_html)
+        self.assertNotIn('href="../', portal_html, "Nenhum link do portal pode escapar de portal/ (404 no deploy --assets=portal)")
+        mapa_docs_portal = {
+            "LICENSE": "license.html",
+            "PRIVACY.md": "privacy.html",
+            "THIRD_PARTY_NOTICES.md": "third-party-notices.html",
+        }
+        re_emoji_doc = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u26FF]")
+        for doc_orig, doc_html in mapa_docs_portal.items():
+            self.assertIn(f'href="./{doc_html}"', portal_html)
+            arq_doc_portal = RAIZ_REPO / "portal" / doc_html
+            self.assertTrue(arq_doc_portal.is_file(), f"Página legal do portal ausente: portal/{doc_html}")
+            conteudo_html = arq_doc_portal.read_text(encoding="utf-8")
+            self.assertNotIn("<script", conteudo_html.lower())
+            self.assertNotIn("style=", conteudo_html.lower())
+            self.assertEqual(re_emoji_doc.findall(conteudo_html), [])
+            texto_raiz = (RAIZ_REPO / doc_orig).read_text(encoding="utf-8").strip()
+            self.assertIn(texto_raiz[:180], html.unescape(conteudo_html))
+            self.assertIn(texto_raiz[-180:], html.unescape(conteudo_html))
 
         mob_html = (RAIZ_REPO / "portal" / "mobile" / "index.html").read_text(encoding="utf-8")
         mob_css = (RAIZ_REPO / "portal" / "mobile" / "style.css").read_text(encoding="utf-8")

@@ -649,6 +649,30 @@ code {
   color: var(--text) !important;
 }
 
+.portal-doc-title {
+  margin: 4px 0 6px;
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.25;
+}
+
+.portal-doc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  overflow-x: auto;
+}
+
+.portal-doc-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
 .portal-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
