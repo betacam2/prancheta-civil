@@ -29,6 +29,7 @@
       </div>
 
       <nav class="portal-nav" aria-label="Atalhos principais">
+        <a class="portal-btn portal-btn-ghost" href="#video-guia">Vídeo Guia</a>
         <a class="portal-btn portal-btn-ghost" href="#galeria-telas">Telas</a>
         <a class="portal-btn portal-btn-ghost" href="#instaladores">Instaladores</a>
         <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">Manual PDF</a>
@@ -78,6 +79,12 @@
           </svg>
           <span>Abrir Caderno Móvel Offline (Android / iPhone)</span>
         </a>
+        <a class="portal-btn portal-btn-subtle" href="#video-guia">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          <span>Assistir Guia em Vídeo</span>
+        </a>
         <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -85,6 +92,49 @@
           </svg>
           <span>Manual Passo a Passo (PDF A4 · 2 Páginas)</span>
         </a>
+      </div>
+    </section>
+
+    <section id="video-guia" class="portal-section" aria-labelledby="sec-video-title">
+      <div class="portal-section-head">
+        <span class="portal-eyebrow">Tutorial Prático com Exemplos Reais</span>
+        <h2 id="sec-video-title">Veja como estudar no Prancheta Civil passo a passo</h2>
+        <p class="portal-section-desc">
+          Entenda em poucos minutos como sair de uma foto da lousa ou PDF de aula para o estudo ativo nas 3 etapas PRISMA,
+          organizar a semana de provas no Timer e estruturar dúvidas para o professor.
+        </p>
+      </div>
+
+      <div class="portal-video-card">
+        <div class="portal-video-frame-wrap">
+          <iframe
+            class="portal-video-frame"
+            src="https://www.youtube-nocookie.com/embed/vrJRwl-u-OE?rel=0"
+            title="Guia Prático em Vídeo — Prancheta Civil 3.0 (Metodologia PRISMA)"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portal-video-copy">
+          <h3>O que você vê neste guia</h3>
+          <ul class="portal-video-list">
+            <li><strong>Da foto da lousa ao estudo:</strong> leitura automática por OCR offline e desbloqueio socrático das Etapas 1, 2 e 3 sem resposta pronta prematura.</li>
+            <li><strong>Semana de prova sem improviso:</strong> divisão automática entre Teoria e Cálculo no Timer e acompanhamento no Banco de Horas.</li>
+            <li><strong>Destravando dúvidas:</strong> uso do Tutor PRISMA, auditoria crítica de IA (Operação A1) e Ponte com o Professor.</li>
+          </ul>
+          <div class="portal-card-actions">
+            <a class="portal-btn portal-btn-primary" href="https://youtu.be/vrJRwl-u-OE" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>Abrir Vídeo no YouTube</span>
+            </a>
+            <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">Baixar Manual PDF (2 Páginas)</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -117,11 +167,21 @@
         </figure>
 
         <figure class="portal-shot-card portal-shot-mobile">
-          <a href="./assets/print-03-mobile-pwa.png" target="_blank" rel="noopener noreferrer">
+          <a class="portal-shot-mobile-media" href="./assets/print-03-mobile-pwa.png" target="_blank" rel="noopener noreferrer">
             <img src="./assets/print-03-mobile-pwa.png" alt="Caderno Móvel offline PWA no celular com timer socrático e sincronização" loading="lazy" />
           </a>
-          <figcaption>
-            <strong>Caderno Móvel Offline (PWA)</strong> — Timer socrático, fila de lousas e sincronização <code>.prancheta-sync.json</code> sem nuvem.
+          <figcaption class="portal-shot-mobile-copy">
+            <span class="portal-eyebrow">Android &amp; iPhone Sem Nuvem</span>
+            <strong>Caderno Móvel Offline (PWA)</strong>
+            <p>
+              Leve suas matérias, fichas PRISMA, Timer socrático e fila de fotos de lousa no bolso usando apenas a memória
+              local do aparelho (<code>IndexedDB</code>). Quando chegar ao computador, troque o pacote
+              <code>.prancheta-sync.json</code> para sincronizar os dois lados com OCR automático.
+            </p>
+            <div class="portal-card-actions">
+              <a class="portal-btn portal-btn-subtle" href="./mobile/">Abrir Caderno Móvel PWA</a>
+              <a class="portal-btn portal-btn-ghost" href="./assets/print-03-mobile-pwa.png" target="_blank" rel="noopener noreferrer">Ampliar Captura Mobile</a>
+            </div>
           </figcaption>
         </figure>
       </div>
@@ -281,9 +341,9 @@
               <span>Repositório GitHub Oficial (Código Público Modelo B)</span>
             </a>
             <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/discussions" rel="noopener noreferrer">Discussions (Dúvidas)</a>
-            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>
-            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/PRIVACY.md" rel="noopener noreferrer">PRIVACY.md</a>
-            <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
+            <a class="portal-btn portal-btn-ghost" href="../LICENSE">LICENSE</a>
+            <a class="portal-btn portal-btn-ghost" href="../PRIVACY.md">PRIVACY.md</a>
+            <a class="portal-btn portal-btn-ghost" href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
           </div>
         </article>
       </div>
@@ -298,9 +358,9 @@
       <div class="portal-footer-links">
         <a class="portal-btn portal-btn-ghost" href="./MANUAL_INSTALACAO.pdf">MANUAL_INSTALACAO.pdf</a>
         <a class="portal-btn portal-btn-ghost" href="./mobile/">Caderno Móvel Offline</a>
-        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>
-        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/PRIVACY.md" rel="noopener noreferrer">PRIVACY.md</a>
-        <a class="portal-btn portal-btn-ghost" href="https://github.com/betacam2/prancheta-civil/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
+        <a class="portal-btn portal-btn-ghost" href="../LICENSE">LICENSE</a>
+        <a class="portal-btn portal-btn-ghost" href="../PRIVACY.md">PRIVACY.md</a>
+        <a class="portal-btn portal-btn-ghost" href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
         <a class="portal-btn portal-btn-ghost" href="./versao.json">versao.json</a>
       </div>
     </div>

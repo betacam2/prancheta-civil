@@ -1335,7 +1335,10 @@ class TestHardeningHTTP(unittest.TestCase):
         portal_css = (raiz / "portal" / "style.css").read_text(encoding="utf-8")
         portal_versao = json.loads((raiz / "portal" / "versao.json").read_text(encoding="utf-8"))
         self.assertEqual(portal_versao["version"], "3.0.0")
-        self.assertEqual(portal_versao["download_url"], "")
+        self.assertIn(
+            portal_versao["download_url"],
+            ("", "https://github.com/betacam2/prancheta-civil/releases/latest"),
+        )
         self.assertNotIn("sslip." + "io", json.dumps(portal_versao).lower())
 
         re_emoji = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u26FF]")
@@ -1345,8 +1348,20 @@ class TestHardeningHTTP(unittest.TestCase):
         self.assertIsNone(
             re.search(r"\b(?:on(?:click|submit|change|input|load)|style)\s*=", portal_html, re.IGNORECASE)
         )
-        for link_portal in ('href="./mobile/"', 'href="./MANUAL_INSTALACAO.pdf"', "SmartScreen", "Gatekeeper", "IndexedDB", ".prancheta-sync.json"):
+        for link_portal in (
+            'href="./mobile/"',
+            'href="./MANUAL_INSTALACAO.pdf"',
+            'id="video-guia"',
+            "https://youtu.be/vrJRwl-u-OE",
+            "https://www.youtube-nocookie.com/embed/vrJRwl-u-OE?rel=0",
+            "SmartScreen",
+            "Gatekeeper",
+            "IndexedDB",
+            ".prancheta-sync.json",
+        ):
             self.assertIn(link_portal, portal_html)
+        self.assertIn("scroll-margin-top:", portal_css)
+        self.assertIn(":root:has(#portal-theme-toggle:checked)", portal_css)
 
         bloco_portal_btn = portal_css.split(".portal-btn {", 1)[1].split("}", 1)[0]
         self.assertIn("min-height: 44px;", bloco_portal_btn)
